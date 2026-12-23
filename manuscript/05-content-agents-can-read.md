@@ -1,4 +1,4 @@
-# Chapter 5: Content agents can read
+# Chapter 5: Content agents can read: structured data, Markdown and the maps that lead agents in
 
 This chapter covers
 
@@ -174,7 +174,7 @@ Generation also does not solve drift between the page and reality. Keep `datePub
 
 Now for the words around the facts: cabin descriptions, guide articles, FAQ answers. People read them in a browser, with a header, a menu, a footer and a stylesheet that turns a dozen nested elements into one clean paragraph. An agent reads the same page as a long string of markup, and it pays for every character of it, in tokens, in time and in the chance that it picks the wrong thing out of the noise.
 
-Cloudflare Radar reports which content types its network serves to AI bots. In the seven days to 2 November 2026, AI bots received HTML 73.2% of the time, plain text 7%, JSON 5.5%, images 4.7% and Markdown less than 0.1%.[^ch05-18] So almost everything an AI crawler or fetcher reads is HTML, built for browsers. The same dashboard shows what Markdown changes: for responses converted by Cloudflare's Markdown for Agents feature, the median Markdown response is 7.9% of the original size.[^ch05-18] That's more than twelve times smaller.
+Cloudflare Radar reports which content types its network serves to AI bots. In the seven days to 23 December 2026, AI bots received HTML 64.4% of the time, images 8.1%, JavaScript 8.1%, JSON 7.3%, plain text 6.8% and Markdown 0.24%.[^ch05-18] So most of what an AI crawler or fetcher reads is still HTML, built for browsers, though the share fell nine points since November. The same dashboard shows what Markdown changes: for responses converted by Cloudflare's Markdown for Agents feature, the median Markdown response is 6.5% of the original size.[^ch05-18] That's about fifteen times smaller.
 
 Individual measurements tell the same story with more drama. Cloudflare's Markdown for Agents announcement measured its own blog post at 16,180 tokens as HTML and 3,150 as Markdown,[^ch05-19] and Checkly measured one documentation page at 180,573 tokens as HTML and 478 as Markdown.[^ch05-20] Size matters for cost and speed (agent tools often cut a long page off at some limit), for accuracy (a "you may also like" box competes with the price you need) and for room in the context window when an agent compares four cabins.
 
@@ -184,7 +184,7 @@ There are three common ways to give agents Markdown, and they combine well. *Con
 
 > **Warning:** When the origin response has no `content-signal` header, Markdown for Agents adds a default `Content-Signal: ai-train=yes, search=yes, ai-input=yes`.[^ch05-21] If you decided in Chapter 4 that your answer to training is "no", an edge feature can quietly attach the opposite answer to every Markdown response. Send your own `Content-Signal` header from the origin, and the CDN keeps it. Nordlys does exactly that.
 
-Negotiation only helps if clients ask. In February 2026, Checkly tested seven coding agents, and three of them requested Markdown: Claude Code (2.1.38), Cursor (2.4.28) and OpenCode (1.2.5). OpenAI Codex, Gemini CLI (0.28.2), GitHub Copilot and Windsurf did not.[^ch05-20] These are coding agents fetching documentation, and browsing agents that drive a real browser never send the header at all. So Markdown serves one important group well, the agents that fetch pages over plain HTTP, and does nothing for the others. That's fine. Each layer in this book serves some agents, and none serves all of them. On the server side, Radar's November 2026 scan found Markdown negotiation on 4.3% of 115,468 top domains.[^ch05-22]
+Negotiation only helps if clients ask. In February 2026, Checkly tested seven coding agents, and three of them requested Markdown: Claude Code (2.1.38), Cursor (2.4.28) and OpenCode (1.2.5). OpenAI Codex, Gemini CLI (0.28.2), GitHub Copilot and Windsurf did not.[^ch05-20] These are coding agents fetching documentation, and browsing agents that drive a real browser never send the header at all. So Markdown serves one important group well, the agents that fetch pages over plain HTTP, and does nothing for the others. That's fine. Each layer in this book serves some agents, and none serves all of them. On the server side, Radar's December 2026 scan found Markdown negotiation on 5.3% of 113,857 top domains.[^ch05-22]
 
 ## Content negotiation done right
 
@@ -291,7 +291,7 @@ Who reads it? Let's collect the facts. Google Search doesn't: "You don't need to
 
 Honestly, I think both camps overstate their case. llms.txt is not a ranking factor, and nobody should promise traffic from it. It's also not useless. It costs an hour, coding agents use files like it, and it gives any agent a short, curated map of your site in the format it reads best. Publish one as cheap hygiene, never dump the whole sitemap into it, and don't expect anything from Google Search. A large site can publish a short root file that links to section files curated by the teams that own them.
 
-The Lighthouse 13.6.0 audit fetches `/llms.txt` at the origin root only. A 4xx response makes it "not applicable", a 5xx or 429 fails it, and a file that loads passes when it has an H1, at least one Markdown link and at least 50 characters.[^ch05-32] So a file with an H1 and a summary but no links, which the proposal allows, fails the audit. Include links. They are the whole point of a table of contents.
+The Lighthouse audit fetches `/llms.txt` at the origin root only. A 4xx response makes it "not applicable", a 5xx or 429 fails it, and a file that loads passes when it has an H1, at least one Markdown link and at least 50 characters. Since 13.9.1 it also fails when the server answers with an HTML page instead of the file, which is what a CDN challenge or a soft 404 looks like.[^ch05-32] So a file with an H1 and a summary but no links, which the proposal allows, fails the audit. Include links. They are the whole point of a table of contents.
 
 The Nordlys layer generates `/llms.txt` from the store, so it can never list a cabin or an article that doesn't exist (Listing 5.4).
 
@@ -342,9 +342,9 @@ Both relation types are registered in the IANA link relations registry.[^ch05-35
 
 Everything in this chapter is cheap to build, and the question "is anyone using it?" is cheap to answer. You only need to log two things that most access logs drop by default: the `Accept` header of each request, and whether the request was for a `.md` URL or `/llms.txt`. Group them by user agent, and after a few weeks you know which agents ask for Markdown, how often they read llms.txt and whether the numbers grow.
 
-Expect small numbers at first. Most llms.txt files in Ahrefs' sample received no requests at all, and Radar shows Markdown as less than 0.1% of what AI bots receive. That's a reason to measure, not a reason to stop. These formats cost almost nothing once they are generated from data, and the agents that use them get a much better result. Chapter 12 builds the log analysis that includes these signals.
+Expect small numbers at first. Most llms.txt files in Ahrefs' sample received no requests at all, and Radar shows Markdown as less than 0.1% of what AI bots receive. That's a reason to measure, not a reason to stop. These formats cost almost nothing once they are generated from data, and the agents that use them get a much better result. Chapter 13 builds the log analysis that includes these signals.
 
-## What the graders see
+## What the checks say
 
 Here is a slightly awkward fact for a book about agent readiness: neither grader gives any points for structured data. None of isitagentready's 23 documented checks reads JSON-LD,[^ch05-36] and no audit in Lighthouse's Agentic Browsing category reads it either. Graders measure what is easy to measure and new, and whether markup is true to the page needs a test like ours. Markdown is a different story (Table 5.3).
 
@@ -362,16 +362,29 @@ isitagentready's Level 3, "Agent-Readable", is "Level 2 + markdown content negot
 
 Please don't read the level as a measure of how readable the site has become. The level moved because of one response header on one URL. The useful work of this chapter is everything around that header: Markdown on every public page, the same facts as the HTML, `Vary` for caches, an honest content signal, an llms.txt whose links all work, and tests that keep all of it true.
 
+And the third check, because structured data and Markdown exist for an agent to read: have one read it. Ask your own agent a question that only the markup answers, such as a price, a cancellation term or whether a cabin takes dogs, and see whether it quotes the page or invents an answer. Neither grader will tell you that, and one run will.
+
 ## Summary
 
 - Structured data is a typed source of truth about your business. Google uses it, Markdown converters keep it, and every later layer reuses the modelling, but no vendor documents that browsing agents read JSON-LD, and Google's AI features need no special markup.
 - Model what the business really is: a `VacationRental` containing an `Accommodation`, an `Offer` with `makesOffer` and price specifications per unit, real reviews and a `ReserveAction` that points at a working deep link.
 - Mark up only what is visible, and generate the markup from the same data as the page. Check it in CI at three levels: syntax, vocabulary against the real schema.org file, and parity with the page.
-- HTML is expensive for agents: Radar shows AI bots receive HTML 73.2% of the time and Markdown under 0.1%, while a Markdown version is at the median 7.9% of the size. On Nordlys, Markdown saved 53% to 81% of tokens.
+- HTML is expensive for agents: Radar shows AI bots receive HTML 64.4% of the time and Markdown 0.24%, while a Markdown version is at the median 6.5% of the size. On Nordlys, Markdown saved 53% to 81% of tokens.
 - Serve Markdown only on an explicit `Accept: text/markdown`, with `Vary: Accept` on both versions, a canonical link, the same facts, public pages only and your own `Content-Signal` header.
 - llms.txt is cheap hygiene, not a ranking factor. Google Search doesn't use it, Lighthouse checks it, and most files get few requests. Generate it from data and test every link.
 - Sitemaps with honest `lastmod`, a feed and Link headers complete the map. Log the `Accept` header and `.md` and llms.txt requests to see who actually reads it.
 - Markdown negotiation moves Nordlys from Level 2 to Level 3. Structured data moves no grader at all.
+
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Content and SEO | Model the business in JSON-LD from the same data as the page, and keep it true to what a visitor sees. |
+| Developers | Generate the markup, serve Markdown on `Accept: text/markdown` with `Vary`, and check both in CI. |
+| Product managers | Treat llms.txt and sitemaps as cheap hygiene, not as a ranking strategy. |
+| QA | Test that the Markdown version says the same thing as the HTML, and that every llms.txt link resolves. |
+| Analytics | Log `Accept`, `.md` and llms.txt requests to see who actually reads the cheap version. |
+
 
 [^ch05-1]: "Schema.org Version 30.1," Schema.org, https://schema.org/version/latest (published 16 September 2026, retrieved November 2026).
 [^ch05-2]: "Introduction to structured data markup in Google Search," Google Search Central, https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data (retrieved November 2026).
@@ -394,7 +407,7 @@ Please don't read the level as a measure of how readable the site has become. Th
 [^ch05-19]: "Introducing Markdown for Agents," The Cloudflare Blog, 12 February 2026, https://blog.cloudflare.com/markdown-for-agents/ (response headers checked 2 November 2026, retrieved November 2026).
 [^ch05-20]: "The state of AI agent content negotiation," Checkly blog, February 2026, https://www.checklyhq.com/blog/state-of-ai-agent-content-negotation/ (retrieved November 2026).
 [^ch05-21]: "Markdown for Agents," Cloudflare Docs, https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/ (updated 9 October 2026, retrieved November 2026).
-[^ch05-22]: "Adoption of AI agent standards," Cloudflare Radar, https://radar.cloudflare.com/ai-insights#adoption-of-ai-agent-standards (115,468 domains scanned, data dated 2 November 2026, retrieved November 2026).
+[^ch05-22]: "Adoption of AI agent standards," Cloudflare Radar, https://radar.cloudflare.com/ai-insights#adoption-of-ai-agent-standards (113,857 domains scanned, data dated 21 December 2026, retrieved 23 December 2026).
 [^ch05-23]: "isitagentready.com full reference," Cloudflare, https://isitagentready.com/llms-full.txt (checks markdownNegotiation and linkHeaders, level definitions, retrieved November 2026).
 [^ch05-24]: R. Fielding, M. Nottingham, J. Reschke, "RFC 9110: HTTP Semantics," section 12, Content Negotiation, June 2022, https://www.rfc-editor.org/rfc/rfc9110.html#name-content-negotiation (retrieved November 2026).
 [^ch05-25]: "gpt-tokenizer," npm, https://www.npmjs.com/package/gpt-tokenizer (version 4.1.0, retrieved November 2026).
@@ -404,8 +417,9 @@ Please don't read the level as a measure of how readable the site has become. Th
 [^ch05-29]: "Google's llms.txt guidance depends on which product you ask," Search Engine Journal, 20 May 2026, https://www.searchenginejournal.com/googles-llms-txt-guidance-depends-on-which-product-you-ask/575431/ (retrieved November 2026).
 [^ch05-30]: "llms.txt study," Ahrefs blog, 15 June 2026, https://ahrefs.com/blog/llmstxt-study/ (retrieved November 2026).
 [^ch05-31]: "llms.txt adoption," Rankability, checked 18 September 2026, https://www.rankability.com/blog/llms-txt-adoption/, and "LLMs.txt," SE Ranking blog, https://seranking.com/blog/llms-txt/ (both retrieved November 2026).
-[^ch05-32]: Lighthouse 13.6.0, `core/audits/agentic/llms-txt.js`, https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/agentic/llms-txt.js, and "llms.txt," Chrome for Developers, https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt (both retrieved November 2026).
+[^ch05-32]: Lighthouse 13.9.1, `core/audits/agentic/llms-txt.js`, https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/agentic/llms-txt.js, and "llms.txt," Chrome for Developers, https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt (both retrieved 23 December 2026).
 [^ch05-33]: "Build and submit a sitemap," Google Search Central, https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap (retrieved November 2026).
 [^ch05-34]: M. Nottingham, "RFC 8288: Web Linking," October 2017, https://www.rfc-editor.org/rfc/rfc8288.html (retrieved November 2026).
 [^ch05-35]: "Link Relations," IANA, https://www.iana.org/assignments/link-relations/link-relations.xhtml (checked 2 November 2026, retrieved November 2026).
 [^ch05-36]: "isitagentready.com full reference," Cloudflare, https://isitagentready.com/llms-full.txt (retrieved November 2026).
+

@@ -6,3 +6,16 @@
 - Cut from v1 ch12: the protocol-by-protocol tour (Lodging draft, ACP, AP2, card networks, now in Appendix B), 402/x402/MPP (Appendix C), the commerce layer's hands-on and tests, the graders.
 - The new section is built only on the verified rows of Tools, Not Clicks v2.1.0 (Chapter 16), written in fresh words, crediting Francesco Marinoni Moretto for the framing.
 - Figures: 14.1 -> 11.1, 14.2 -> 11.2, 17.2 -> 11.3, 12.3 -> 11.4. Listings: 14.2 -> 11.1, 17.1 -> 11.2, 17.6 -> 11.3.
+
+## v3.0.0 (2026-12-23)
+
+- Retitled with the V3 subtitle, so the chapter title matches the V3 table of contents.
+- Cross-references follow the 14-chapter structure: what was Chapter 12 is now Chapter 12 (testing), Chapter 13 (measuring) and Chapter 14 (the standards, the roadmap and the case study).
+- Added the closing checklist of what each role takes from the chapter; Appendix A collects the same lists by role.
+- One row added to the validation table recording the 23 December 2026 re-check of the upstream this chapter depends on; no claim was re-measured.
+
+## v3.0.1 data refresh (2026-12-23)
+
+- Figures replaced with the readings taken on 23 December 2026. Validation row 141 records the claim, the sources and the date.
+- Prose adjusted only where a number moved enough to change how the sentence reads; where the direction of the argument changed, the sentence now says what the new reading shows rather than keeping the old number.
+- References to the offline web edition were left untouched, by the author's decision of 23 December 2026.

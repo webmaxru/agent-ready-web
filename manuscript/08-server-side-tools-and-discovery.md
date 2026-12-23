@@ -6,7 +6,7 @@ This chapter covers
 - Errors, retries and limits that agents can act on: problem details, idempotency keys, pagination and RateLimit headers
 - An MCP server on the same booking logic, built on the stateless 2026-07-28 revision and tested with a real client
 - Announcing what you offer: Link headers, the API catalog, MCP server cards, OAuth metadata, Agent Skills and the ARD manifest
-- What the two graders see, and which discovery files Nordlys leaves out
+- What the checks say, and which discovery files Nordlys leaves out
 
 An agent that can read every cabin page on Nordlys Cabins still cannot book anything. To book, it has to fill in a form like a person (Chapter 3 showed how fragile that is), or it needs a door built for software. Chapter 6 chose two such doors for the server side, a public API and an MCP server, and Chapter 7 showed how to design the tools behind them. This chapter builds both, on the same booking logic, and then does the part that is easy to forget: telling agents that the doors exist.
 
@@ -328,7 +328,7 @@ Nordlys now has two programmatic doors, and an agent that knows only `nordlys.ex
 
 This is the least settled layer in the whole book. Three limits are worth keeping in mind. A discovery file is advisory, and the live interface is the truth. A discovery file grants nothing: publishing a card does not make a server public, and hiding it does not make it private. And somebody has to read the file.
 
-Who reads them in November 2026? Scanners first, registries second, agents a distant third. isitagentready.com defines its Level 4 and Level 5 almost entirely by discovery files, and the Lighthouse Agentic Browsing category audits `llms.txt` and the ARD manifest.[^ch08-31][^ch08-32] Cloudflare Radar's data dated 2 November 2026 (115,468 successfully scanned domains) found agent-useful `Link` headers on 9.7% of sites, an API catalog on 0.74%, an MCP server card on 0.61%, an Agent Skills index on 0.59% and an ARD manifest on 0.29%.[^ch08-33] I could not find a mainstream assistant that automatically fetches an MCP server card or an Agent Skills index from an arbitrary domain and connects without a human approving it. So you publish discovery files today mostly for the graders, the registries and the next generation of clients. That is fine, as long as you spend an afternoon on it and not a quarter. Figure 8.3 shows every discovery document Nordlys serves.
+Who reads them in November 2026? Scanners first, registries second, agents a distant third. isitagentready.com defines its Level 4 and Level 5 almost entirely by discovery files, and the Lighthouse Agentic Browsing category audits `llms.txt` and the ARD manifest.[^ch08-31][^ch08-32] Cloudflare Radar's data dated 21 December 2026 (113,857 successfully scanned domains) found agent-useful `Link` headers on 9.7% of sites, an API catalog on 1.28%, an MCP server card on 1.23%, an Agent Skills index on 0.72% and an ARD manifest on 1.05%.[^ch08-33] I could not find a mainstream assistant that automatically fetches an MCP server card or an Agent Skills index from an arbitrary domain and connects without a human approving it. So you publish discovery files today mostly for the graders, the registries and the next generation of clients. That is fine, as long as you spend an afternoon on it and not a quarter. Figure 8.3 shows every discovery document Nordlys serves.
 
 ![Figure 8.3 — The discovery map of Nordlys Cabins. The home page carries a Link header that points to the Markdown version, llms.txt, the API catalog and the ARD manifest. The API catalog lists the REST API and the MCP endpoint. The ARD manifest lists the MCP server card and the booking skill. The Agent Skills index points to the SKILL.md file. OAuth metadata arrives in Chapter 11.](images/figure-8-3.png)
 
@@ -472,7 +472,7 @@ A card for the server, an index for the skill, a catalog for the APIs: three fil
 
 For a site owner, writing representative queries is a familiar job: keyword research, phrased as things people ask an assistant.
 
-> **Hands-on:** Listing 8.7 builds the Nordlys manifest. If you skip the code, look at the representative queries in it: they are the part a content or SEO person should write. Pick up again at "What the graders see".
+> **Hands-on:** Listing 8.7 builds the Nordlys manifest. If you skip the code, look at the representative queries in it: they are the part a content or SEO person should write. Pick up again at "What the checks say".
 
 **Listing 8.7** `nordlys-cabins/layers/08-discovery/index.js` — the ARD manifest (excerpt)
 
@@ -515,13 +515,15 @@ For a site owner, writing representative queries is a familiar job: keyword rese
     );
 ```
 
-The manifest has two entries, the MCP server (pointing at its card) and the booking skill. The REST API stays in the API catalog. The top-level `specVersion: '1.0'` is there because isitagentready's `ard` check requires it, while ARD says other top-level members are "transport-defined and ignored".[^ch08-31] The two graders also disagree about the address: Lighthouse 13.6.0 (27 October 2026) moved to `/.well-known/ard.json` and warns about the legacy `ai-catalog.json` location, which isitagentready's fix prompt still recommended on the same day.[^ch08-32] The specification sides with Lighthouse, and so does Nordlys.
+The manifest has two entries, the MCP server (pointing at its card) and the booking skill. The REST API stays in the API catalog. The top-level `specVersion: '1.0'` is there because isitagentready's `ard` check requires it, while ARD says other top-level members are "transport-defined and ignored".[^ch08-31] Both graders now agree on the address: Lighthouse moved to `/.well-known/ard.json`, and in 13.9.1 it no longer warns about the legacy `ai-catalog.json` location at all. It warns only when both paths serve different manifests, so a site that publishes one manifest at `ard.json` is clean.[^ch08-32] isitagentready's fix prompt still recommended the legacy location in November. The specification sides with Lighthouse, and so does Nordlys.
 
-### What the graders see
+### What the checks say
 
 Lighthouse 13.6.0 against the demo server with all layers up to this one (headless Chromium 156, 2 November 2026) scored the Agentic Browsing category 1, and the `ard-schema` audit passed. Before the manifest existed, that audit was simply not applicable, so Lighthouse never punished us for not having one.
 
 On isitagentready's rules, the API catalog moved Nordlys from Level 3 to Level 4, and the server card, the skills index and the ARD manifest turned `mcpServerCard`, `agentSkills` and `ard` from fail to pass without changing the level. That is why I recommend tracking checks, not levels (Chapter 12). The MCP server itself moves no check on either grader: isitagentready does not connect to your MCP endpoint and test the tools, and Lighthouse looks only at pages. A grader can verify that a file exists and has the right shape. It cannot verify that your tools are well designed or that a booking made by an agent is safe.
+
+That gap is exactly what the third check fills. A real MCP client, or your own agent with the server in its tool list, calling the tools is the only test that says whether the server works for an agent. Section 8.3.8 runs one against Nordlys, and Chapter 12 turns the same client into a test that runs on every change.
 
 Some files Nordlys leaves out on purpose. An A2A agent card at `/.well-known/agent-card.json` describes an *agent*, and Nordlys has tools, not an agent (Chapter 6 explains what that costs on the level ladder).[^ch08-46] DNS-AID publishes agents in DNS records under an `_agents` label, and its specification is an individual Internet-Draft "not endorsed by the IETF".[^ch08-47] auth.md is one vendor's proposal for agents that register for services on behalf of users, and Nordlys does not let agents create accounts.[^ch08-48] Each is a reasonable item for the watch list, and none is something a small booking site needs in November 2026.
 
@@ -538,6 +540,17 @@ Discovery files fail quietly: a stale card or a skill with last year's cancellat
 - Test with the SDK's real client in-process and with MCP Inspector 2.13.0, and expect somebody to add your server by hand in every host.
 - Discovery files are read mostly by graders and registries in November 2026, so keep them cheap: a `Link` header that every layer appends to, an API catalog that lists the API and the MCP endpoint, a server card next to the endpoint plus one mirror, OAuth metadata, an Agent Skills index with digests and an ARD manifest with representative queries.
 - Generate discovery files and test that they agree with the live interface. Track checks, not levels, and skip files that would describe something your site does not do.
+
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Architects | Choose the door: a plain API for configured agents, an MCP server for general assistants, and both on one domain layer. |
+| Developers | Describe the API for a model (operation ids, errors, limits) and build the MCP server on the same booking service. |
+| QA | Test with a real client, not a mock, and check that the discovery files agree with the live interface. |
+| Product managers | Expect to add your server by hand in every host in 2026; discovery files are read mostly by graders and registries. |
+| Content and SEO | Keep the descriptions and the discovery copy honest, because an agent chooses from what you wrote. |
+
 
 [^ch08-1]: "Custom GPT retirement and migration FAQ," OpenAI Help Center, https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq (read as a search result, the page refused direct requests), and "OpenAI Custom GPT Retirement Puts Integrations on the Migration Checklist," ADTmag, 28 September 2026, https://adtmag.com/articles/2026/09/28/openai-custom-gpt-retirement-puts-integrations-on-the-migration-checklist.aspx (both retrieved November 2026).
 [^ch08-2]: "Expose REST API as MCP server," Azure API Management documentation, Microsoft Learn, https://learn.microsoft.com/en-us/azure/api-management/export-rest-mcp-server (retrieved November 2026).
@@ -587,3 +600,4 @@ Discovery files fail quietly: a stale card or a skill with last year's cancellat
 [^ch08-46]: "Agent2Agent (A2A) Protocol Specification," version 1.0, A2A Project, https://a2a-protocol.org/latest/specification/ (retrieved November 2026).
 [^ch08-47]: "DNS for AI Discovery," draft-mozleywilliams-dnsop-dnsaid-02, IETF Datatracker, https://datatracker.ietf.org/doc/draft-mozleywilliams-dnsop-dnsaid/ (retrieved November 2026).
 [^ch08-48]: "auth.md: An open protocol that lets agents register for services on behalf of users," WorkOS on GitHub, https://github.com/workos/auth.md (retrieved November 2026).
+

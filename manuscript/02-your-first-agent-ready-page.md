@@ -1,4 +1,4 @@
-# Chapter 2: Your first agent-ready page
+# Chapter 2: Your first agent-ready page: measure, fix one layer, measure again
 
 This chapter covers
 
@@ -173,7 +173,7 @@ npx lighthouse@13.6.0 http://127.0.0.1:3000/cabins/fjellro \
   --output=json --output-path=./baseline.json
 ```
 
-Please note: the category needs Chrome 150 or later, and the WebMCP audits only see tools when WebMCP is switched on, through the origin trial on your own origin or with the `WebMCPTesting` feature flag shown here.[^ch02-2]
+Please note: the category needs Chrome 150 or later. The WebMCP audits only see tools when the browser has WebMCP switched on: from Chrome 159 that is the default, and on older Chromes it needs the origin trial on your own origin or the `WebMCPTesting` feature flag shown here, which still works.[^ch02-2]
 
 Here is what Lighthouse 13.6.0 said about the baseline page:
 
@@ -200,12 +200,12 @@ So, after two graders: Level 0 from one, a near pass from the other. Neither tel
 
 The graders and the walk measure what your site offers. Your access log measures who already comes, and it answers a question no grader can: which of the five kinds of visitor from Chapter 1 are already here, and what do they get?
 
-> **Hands-on:** The demos repository has a small log classifier in `chapters/12-testing-and-measuring-in-production/measuring/`, the folder of Chapter 12. It has no dependencies, so it runs anywhere Node.js runs, against the logs of any server: nginx, Apache, a CDN export or the JSON log of a Node app. Chapter 12 explains how it decides each label. If you do not run code, read Listing 2.3 and continue with "Watching an agent struggle".
+> **Hands-on:** The demos repository has a small log classifier in `chapters/13-measuring-agent-traffic/`, the folder of Chapter 13. It has no dependencies, so it runs anywhere Node.js runs, against the logs of any server: nginx, Apache, a CDN export or the JSON log of a Node app. Chapter 13 explains how it decides each label. If you do not run code, read Listing 2.3 and continue with "Watching an agent struggle".
 
 To try it without a production log, generate the synthetic week first. The generator writes 2,000 requests from 26 October to 1 November 2026, with a mix of visitors I invented for the demo, including a fake GPTBot from a documentation address range and a signed ChatGPT agent. On your own server, point `report.mjs` at your access log instead.
 
 ```sh
-cd chapters/12-testing-and-measuring-in-production/measuring
+cd chapters/13-measuring-agent-traffic
 node make-synthetic-log.mjs
 node report.mjs fixtures/synthetic-access.jsonl
 ```
@@ -225,7 +225,7 @@ By class                requests   share   HTML   403  429
   unknown                    641   32.0%    376     0    0
 ```
 
-Read it the way you read Table 1.1 in Chapter 1, but for your own site. The training crawlers made 28.9% of the requests and the search crawlers 21.4%. The full report goes on to list every named agent with its evidence: 76 requests claimed to be GPTBot from the wrong network and were filed under `other-bot`, and the signed ChatGPT agent made 55 requests. On your own log, write down the share of `user-fetch` and `browsing-agent` requests (the visitors that act for a person), the 403 and 429 responses they got, and the share of `unknown`. One warning: the combined log format has nowhere to keep a signature result, so the same week logged that way shows zero signed agents. Chapter 4 turns these numbers into access decisions, and Chapter 12 builds the full measurement.
+Read it the way you read Table 1.1 in Chapter 1, but for your own site. The training crawlers made 28.9% of the requests and the search crawlers 21.4%. The full report goes on to list every named agent with its evidence: 76 requests claimed to be GPTBot from the wrong network and were filed under `other-bot`, and the signed ChatGPT agent made 55 requests. On your own log, write down the share of `user-fetch` and `browsing-agent` requests (the visitors that act for a person), the 403 and 429 responses they got, and the share of `unknown`. One warning: the combined log format has nowhere to keep a signature result, so the same week logged that way shows zero signed agents. Chapter 4 turns these numbers into access decisions, and Chapter 13 builds the full measurement.
 
 ## Watching an agent struggle
 
@@ -630,6 +630,17 @@ The agent walk deserves a special word. A scripted walk like ours is not a real 
 - Three attributes on a form and three on its fields made a declarative WebMCP tool, `check_availability`. Chrome built the input schema from the form itself, and browsers without WebMCP ignore the attributes.
 - Measure, change one layer, measure again, and record per-check deltas with pinned tool versions.
 
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Developers | Fix the key task page with semantic HTML first, then robots.txt and a sitemap, then one declarative tool. Measure after each step. |
+| Designers | Replace placeholder-only fields and clickable `<div>`s in the booking flow; native controls and visible labels are the fix. |
+| Content and SEO | Write the robots.txt and sitemap that name your crawlers, and check the pages an agent needs first. |
+| QA | Turn the 13-step booking walk into a script, and keep the before and after numbers. |
+| Product managers | Look at the 0 of 13 and 13 of 13 numbers: that is the size of the problem on your own site. |
+
+
 [^ch02-1]: isitagentready.com, "Scan API" and MCP server, documented in https://isitagentready.com/llms-full.txt (retrieved 2 November 2026). Scan of https://salnikov.no on 2 November 2026 at 20:59 UTC, stored with the book's research data.
 [^ch02-2]: Chrome for Developers, "Agentic Browsing scoring", https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring (retrieved 2 November 2026).
 [^ch02-3]: Lighthouse 13.6.0 source, `core/audits/agentic/agent-accessibility-tree.js`, the list of 33 axe-core rules, https://github.com/GoogleChrome/lighthouse/releases/tag/v13.6.0 (retrieved 2 November 2026). Chapter 3 lists the rules.
@@ -642,3 +653,4 @@ The agent walk deserves a special word. A scripted walk like ours is not a real 
 [^ch02-10]: Chrome for Developers, "Declarative API", last updated 25 September 2026, https://developer.chrome.com/docs/ai/webmcp/declarative-api, and "WebMCP declarative API" explainer, https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md (both retrieved 2 November 2026).
 [^ch02-11]: François Beaufort, "Model Context Tool Inspector", https://github.com/beaufortfrancois/model-context-tool-inspector (retrieved 2 November 2026).
 [^ch02-12]: Chrome Platform Status, "WebMCP", https://chromestatus.com/feature/5117755740913664 (retrieved 2 November 2026). The origin trial runs from Chrome 149 to Chrome 162.
+

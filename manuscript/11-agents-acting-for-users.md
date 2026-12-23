@@ -428,7 +428,7 @@ Keep these four questions in mind. When a vendor pitches you an agent commerce i
 
 ### How much of this is real today
 
-Before the details, let’s have a look at adoption, so we keep our feet on the ground. Cloudflare Radar scans the top 200,000 domains for agent standards, and on 2 November 2026 it had results for 115,468 of them.[^ch11-18] The Universal Commerce Protocol profile was on 5,429 domains (4.7%). The Agentic Commerce Protocol discovery file was on 32 domains. MPP was on 13, x402 on 7 and AP2 on 4. Radar’s own footnote reminds us that “x402 is only relevant for sites with paid content”, so a low number there is not a failure.[^ch11-18]
+Before the details, let’s have a look at adoption, so we keep our feet on the ground. Cloudflare Radar scans the top 200,000 domains for agent standards, and on 21 December 2026 it had results for 113,857 of them.[^ch11-18] The Universal Commerce Protocol profile was on 5,599 domains (4.9%). The Agentic Commerce Protocol discovery file was on 21 domains. MPP was on 21, x402 on 15 and AP2 on 8. Radar’s own footnote reminds us that “x402 is only relevant for sites with paid content”, so a low number there is not a failure.[^ch11-18]
 
 ### UCP in brief
 
@@ -502,6 +502,17 @@ Until someone answers it, I would keep one order history for both channels. It r
 - The agent-safe checkout works with or without a protocol: the server quotes, the quote has an identity and an expiry, the decision happens on your page, the form can add but not change, and the agent learns the outcome. Never let an agent handle card numbers.
 - A shop can offer two ways to buy, in-page tools and a protocol checkout such as UCP. On Shopify they share one checkout. UCP requires a trusted UI unless AP2 mandates are used, and no specification yet says which record a dispute relies on, so keep one order history across both channels.
 
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Architects | Choose OAuth 2.1 with the discovery chain over any shared-secret shortcut, and bind tokens to one resource. |
+| Security | Keep scopes narrow, step up on risky actions, and let members see and revoke every connected agent. |
+| Designers | Design the three consents and the confirmation page on your own site, because that page is where the person decides. |
+| Developers | Quote with an identity and an expiry, and recompute the price on confirmation. |
+| Product managers | Decide which steps an agent may complete alone, and where the person has to come back. |
+
+
 [^ch11-1]: “Authorization”, Model Context Protocol specification, version 2026-07-28, https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization (retrieved November 2026).
 [^ch11-2]: “The OAuth 2.1 Authorization Framework”, draft-ietf-oauth-v2-1-17, IETF Datatracker, https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/ (retrieved November 2026).
 [^ch11-3]: M. Jones, P. Hunt, A. Parecki, “OAuth 2.0 Protected Resource Metadata”, RFC 9728, April 2025, https://www.rfc-editor.org/rfc/rfc9728 (retrieved November 2026).
@@ -530,3 +541,4 @@ Until someone answers it, I would keep one order history for both channels. It r
 [^ch11-26]: Shopify developer changelog, “WebMCP support for checkout” (28 September 2026) <https://shopify.dev/changelog/posts/webmcp-support-for-checkout>, and Shopify documentation, “Checkout WebMCP” <https://shopify.dev/docs/agents/carts-and-checkout/checkout-webmcp>, both read on 4 November 2026.
 [^ch11-27]: Universal Commerce Protocol specification, version 2026-08-25, read on 4 November 2026: “Checkout Capability” (overview, status values, `continue_url` handoff, `requires_buyer_review`) <https://ucp.dev/2026-08-25/specification/shopping/checkout/>, “Order” (`checkout_id`, adjustments) <https://ucp.dev/2026-08-25/specification/shopping/order/>, “Buyer Consent Extension” <https://ucp.dev/2026-08-25/specification/shopping/extensions/buyer-consent/> and “AP2 Mandates” <https://ucp.dev/2026-08-25/specification/payment/extensions/ap2-mandates/>.
 [^ch11-28]: w3c/strategy issue #576, “Agentic Web Working Group” charter refinement, comments of 26 October 2026 by Ilya Grigorik (Shopify) and by Francesco Marinoni Moretto (GitHub: frmoretto), and webmachinelearning/webmcp issue #365, “Spec & generalize `agentInvoked`: signal events an agent originates” (open on 2 November 2026). <https://github.com/w3c/strategy/issues/576>
+

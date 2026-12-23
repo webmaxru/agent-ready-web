@@ -15,3 +15,5 @@ Carried from the v1 Appendix A validation table (2026-11-02) for the v2 condensa
 | 9 | Web Bot Auth: verify, don't sign; directory only checked for sites that send requests | as in v1 (the v1 table has no status column) | https://blog.cloudflare.com/agent-readiness/ (R3 5.20; FACTS R3 #6) | 2026-11-02 |  | v1 appA #10 |
 | 10 | Schema Markup Validator / Rich Results Test usage | as in v1 (the v1 table has no status column) | Chapter 5; https://validator.schema.org ; https://search.google.com/test/rich-results (both 200 today) | 2026-11-02 |  | v1 appA #11 |
 | 11 | Every other item: taught in the chapter named in its row | as in v1 (the v1 table has no status column) | Chapters 2–20 as drafted on 2026-11-02 (cross-checked by grep for each term) | 2026-11-02 | Chapters re-pointed to v2 | v1 appA #12 |
+| 12 | v3.0.0 re-check, 2026-12-23: The isitagentready documentation is reachable with 23 checks and the level ladder as the checklist quotes them. The chapter's claims keep their November 2026 dates; nothing in this change re-measured the book's data. | VERIFIED | https://isitagentready.com/llms-full.txt | 2026-12-23 | added for the v3.0.0 restructure | - |
+

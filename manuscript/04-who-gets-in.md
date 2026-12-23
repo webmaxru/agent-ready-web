@@ -16,9 +16,9 @@ This chapter gives you that vocabulary in two halves. The first half is policy: 
 
 ## Who knocks on the door
 
-Let's start with data rather than opinions. Cloudflare Radar publishes AI crawler traffic for its network, and the "crawl purpose" chart is the most useful single picture I know of what arrives at a website from AI companies. For the seven days ending 2 November 2026, Radar classified AI crawler traffic like this: 41.4% for training, 41.3% for mixed training and search, 12.3% for search, 3.7% for user actions and 1.3% undeclared.[^ch04-1]
+Let's start with data rather than opinions. Cloudflare Radar publishes AI crawler traffic for its network, and the "crawl purpose" chart is the most useful single picture I know of what arrives at a website from AI companies. For the seven days ending 23 December 2026, Radar classified AI crawler traffic like this: 42.9% for training, 44.6% for mixed training and search, 11.5% for search, 0.6% for user actions and 0.3% undeclared.[^ch04-1]
 
-And sites are reacting. Sixteen percent of all responses that Radar saw going to AI bots in that week were `403 Forbidden`, and among the top 10,000 domains, 708 of the 4,387 `robots.txt` files disallow GPTBot at least partly.[^ch04-1] A lot of websites are already making some decision. The question is whether it is the decision they meant.
+And sites are reacting. 7.9% of all responses that Radar saw going to AI bots in that week were `403 Forbidden`, and among the top 10,000 domains, 708 of the 4,387 `robots.txt` files disallow GPTBot at least partly.[^ch04-1] A lot of websites are already making some decision. The question is whether it is the decision they meant.
 
 The vendors' own documentation now splits their automated traffic by purpose, and that split is the key to this chapter. *Training crawlers* (GPTBot, ClaudeBot, CCBot) collect content to train models. *Search crawlers* (OAI-SearchBot, Claude-SearchBot, PerplexityBot and Googlebot, because Google's AI Overviews and AI Mode are built on normal Search crawling) build an index that links back to sources. *User-triggered fetchers and agents* (ChatGPT-User, Claude-User, Perplexity-User, Google-Agent) fetch a page because one person asked an assistant to, right now.
 
@@ -37,7 +37,7 @@ Here is the framework I suggest. Before anybody edits a file, the people who own
 
 For most commercial sites, the first three answers are "yes": a booking site, a shop or a SaaS product wants to be found, quoted and used. The fourth answer is where companies genuinely differ. A news publisher may say no to training, while a developer tool's documentation may say yes to everything.
 
-Make the decisions with your own logs open, not with opinions. The first look in Chapter 2 already tells you which kinds of visitor come today, how many of your responses to them are `403` or `429`, and how much traffic nobody can name. Write those numbers into the meeting notes. Chapter 12 turns them into a regular report, so the answers can be revisited when the numbers change.
+Make the decisions with your own logs open, not with opinions. The first look in Chapter 2 already tells you which kinds of visitor come today, how many of your responses to them are `403` or `429`, and how much traffic nobody can name. Write those numbers into the meeting notes. Chapter 13 turns them into a regular report, so the answers can be revisited when the numbers change.
 
 Almost none of these questions are technical, even though the developer who owns the server usually ends up editing `robots.txt`. The product manager owns the four answers, legal owns whether a training "no" needs a formal reservation of rights, content and SEO own Google's settings in Search Console, developers own the files, headers, CDN rules and tests, and security makes sure nothing private relies on `robots.txt`.
 
@@ -111,7 +111,7 @@ Each signal is `yes` or `no`, and a missing signal means you neither grant nor r
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 ```
 
-Three facts help you judge how much weight to put on this line. It is widely deployed, by one company: Cloudflare turned on managed `robots.txt` for over 3.8 million domains by September 2025, and Radar's November 2026 snapshot found Content Signals on 8.9% of the top domains it scanned, up from about 4% in April 2026.[^ch04-12][^ch04-1][^ch04-13] It is not a standard: Cloudflare's individual Internet-Draft was never adopted by the working group, and the IETF datatracker lists it as "Expired & archived" since 4 April 2026.[^ch04-14] And nobody has published whether crawlers obey it. None of the vendor pages in Table 4.1 mentions Content Signals.
+Three facts help you judge how much weight to put on this line. It is widely deployed, by one company: Cloudflare turned on managed `robots.txt` for over 3.8 million domains by September 2025, and Radar's December 2026 snapshot found Content Signals on 10.1% of the top domains it scanned, up from about 4% in April 2026.[^ch04-12][^ch04-1][^ch04-13] It is not a standard: Cloudflare's individual Internet-Draft was never adopted by the working group, and the IETF datatracker lists it as "Expired & archived" since 4 April 2026.[^ch04-14] And nobody has published whether crawlers obey it. None of the vendor pages in Table 4.1 mentions Content Signals.
 
 So why add it? Two practical reasons. It is the cheapest way to write your training decision in a form that is explicit, dated and machine-readable, which helps if you ever need to show what you asked for. And isitagentready.com requires it: Level 2 ("Bot-Aware") needs both AI bot rules and Content Signals in `robots.txt`.[^ch04-15] The tool that defines the most-cited agent-readiness level is run by the company that wrote the signal. Cloudflare is player and referee here, and I think it is fair to say that out loud while still adding the line.
 
@@ -121,7 +121,7 @@ Where does the line go? The Content Signals text does not define how it interact
 
 The IETF chartered the AI Preferences working group (aipref) to standardise exactly this. As of November 2026 it has two working-group drafts.[^ch04-16] `draft-ietf-aipref-vocab-08` defines three categories of use, `train-ai`, `ai-use` and `search`, each with a `y` or `n` preference, and warns in its own text that its contents "DO NOT REFLECT CONSENSUS of the Working Group either in whole or part."[^ch04-17] `draft-ietf-aipref-attach-05` attaches them with a `Content-Usage` HTTP header or a `Content-Usage` rule in `robots.txt`.[^ch04-18] An individual draft from Anthropic (30 October 2026) uses an ordinary `robots.txt` group under a reserved token, `User-Agent: __usage_ai-training`,[^ch04-19] and Google says it "intends to support the AIPREF shared machine-readable training preference signal (with " user-agent: __usage_ai-training") in early 2027."[^ch04-6]
 
-There is a practical catch, too. Lighthouse's SEO audit validates every line of `robots.txt` against a safelist of directives, and in Lighthouse 13.6.0 that list includes `content-signal` but not `content-usage`.[^ch04-20] A `robots.txt` with an aipref line therefore fails "robots.txt is valid" today. That is why the Nordlys policy has a switch for it, off by default.
+There is a practical catch, too. Lighthouse's SEO audit validates every line of `robots.txt` against a safelist of directives, and in Lighthouse 13.9.1 that list includes `content-signal` but not `content-usage`, along with `agentmap` and `schemamap`.[^ch04-20] A `robots.txt` with an aipref line therefore fails "robots.txt is valid" today. That is why the Nordlys policy has a switch for it, off by default.
 
 > **Still in flux:** Two drafts with different syntaxes, a vocabulary without consensus, and one vendor's intent for early 2027. Nothing in the aipref work is final as of November 2026, and no crawler documents reading `Content-Usage` today. My advice: keep Content Signals as your deployed signal, follow the working group, and switch on the aipref syntax once the drafts settle and a vendor you care about reads it.
 
@@ -149,7 +149,7 @@ Everything so far is a request. RFC 9309 says so, Content Signals and aipref are
 
 **Requests** are `robots.txt` groups, Content Signals and (later) aipref. They work for crawlers that choose to comply, which includes every major vendor crawler in Table 4.1.
 
-**Enforcement at the edge** means rules in your CDN, web application firewall or server that answer requests from certain clients with `403`, `429` or a redirect, regardless of what `robots.txt` says. This is where the 16% of `403` responses in Radar's data come from. Cloudflare's AI Crawl Control, Vercel's AI bots managed ruleset and comparable features in AWS WAF, Akamai and others ship ready-made rules for AI bots, and several of them verify signed agents.[^ch04-23][^ch04-24] Block by verified identity where you can, because anyone can falsely claim to be CCBot,[^ch04-8] and keep `robots.txt` as the statement of intent that compliant crawlers read.
+**Enforcement at the edge** means rules in your CDN, web application firewall or server that answer requests from certain clients with `403`, `429` or a redirect, regardless of what `robots.txt` says. This is where the 7.9% of `403` responses in Radar's data come from. Cloudflare's AI Crawl Control, Vercel's AI bots managed ruleset and comparable features in AWS WAF, Akamai and others ship ready-made rules for AI bots, and several of them verify signed agents.[^ch04-23][^ch04-24] Block by verified identity where you can, because anyone can falsely claim to be CCBot,[^ch04-8] and keep `robots.txt` as the statement of intent that compliant crawlers read.
 
 **Authentication** is the only real access control. Member areas, booking details, anything with personal data: these need sign-in or unguessable tokens, and they need it whether the visitor is a person, a crawler or an agent. In Nordlys, `/account/` already requires sign-in and a booking page needs its reference plus a token. The `Disallow` lines for those paths are there to save crawlers a wasted request, not to protect anything.
 
@@ -289,7 +289,7 @@ Bottomline: a verified signature is the best answer to "which operator sent this
 
 As of November 2026 the list of signers is short, but it includes the agents most likely to visit a booking site. OpenAI signs requests from ChatGPT agent, with a key directory at `https://chatgpt.com/.well-known/http-message-signatures-directory` that held one Ed25519 key when I fetched it on 2 November 2026.[^ch04-38] Google calls its support experimental: "a subset of requests made by the Google-Agent are signed with Web Bot Auth", with `Signature-Agent: g="https://agent.bot.goog"`, and "We don't sign every request of a particular agent. Be sure that you fall back to the established methods of bot verification."[^ch04-39] Visa's Trusted Agent Protocol and Mastercard's Agent Pay use it as their agent authentication layer.[^ch04-40][^ch04-41]
 
-The verifying side is broader, because CDNs and firewalls did the work for their customers. Cloudflare folded signed agents into its Verified bots on 1 July 2026, AWS WAF Bot Control added Web Bot Auth support on 21 November 2025, and Vercel's bot management verifies bots by reverse DNS and Web Bot Auth.[^ch04-42][^ch04-43][^ch04-44] On Radar, 118 of the 115,468 top domains (0.10%) publish a key directory on 2 November 2026.[^ch04-45] Please read that number correctly: a directory is something you publish when *you send* signed requests. It measures operators of bots, not sites that verify them.
+The verifying side is broader, because CDNs and firewalls did the work for their customers. Cloudflare folded signed agents into its Verified bots on 1 July 2026, AWS WAF Bot Control added Web Bot Auth support on 21 November 2025, and Vercel's bot management verifies bots by reverse DNS and Web Bot Auth.[^ch04-42][^ch04-43][^ch04-44] On Radar, 165 of the 113,857 top domains (0.15%) publish a key directory on 21 December 2026.[^ch04-45] Please read that number correctly: a directory is something you publish when *you send* signed requests. It measures operators of bots, not sites that verify them.
 
 ### Verify, don't sign
 
@@ -301,7 +301,7 @@ Let your edge do it, if your site is behind Cloudflare, AWS WAF, Vercel or anoth
 
 > **Hands-on:** This section builds layer `04-bot-identity` in the demo app: a Web Bot Auth verifier with no dependencies, an optional DNS check for Google's crawlers, a label for every request and rate limits per class. It is the second layer of this chapter, after `04-crawler-controls`, so `--upto=4` turns on both. If you don't write code, read the next paragraph for the policy, look at Figure 4.4, and pick up again at "Rate limits that explain themselves".
 
-The policy for Nordlys is simple, and I'd suggest something similar for most small sites. Every request gets exactly one label from the strongest evidence it carries. Nobody is blocked because of a label. The label only decides which rate-limit bucket a request counts against on the agent-facing endpoints (`/mcp` and the booking-session API under `/ucp/`), and what we write into the log for Chapter 12.
+The policy for Nordlys is simple, and I'd suggest something similar for most small sites. Every request gets exactly one label from the strongest evidence it carries. Nobody is blocked because of a label. The label only decides which rate-limit bucket a request counts against on the agent-facing endpoints (`/mcp` and the booking-session API under `/ucp/`), and what we write into the log for Chapter 13.
 
 | Label | Evidence | Rate limit on agent endpoints |
 | --- | --- | --- |
@@ -382,7 +382,7 @@ A fixed window in memory is fine for one server. With several servers, keep the 
 
 The tests in `nordlys-cabins/tests/ch04-bot-identity.test.js` sign requests with a small test agent from `chapters/04-who-gets-in/`, tamper with them (another path, an expired signature, an unknown key, an agent that is not on the allowlist) and expect `invalid` every time, never `verified`. They also check that the 61st anonymous request in a minute gets a `429` with `Retry-After` while a verified agent still gets through. On Node.js 24.22.1 all 13 tests pass.
 
-## What the graders see
+## What the checks say
 
 Let's measure, as we do after every layer. Table 4.3 shows the checks that the crawler-controls layer touches, before (the site after Chapter 3) and after.
 
@@ -402,6 +402,8 @@ The level went up by one, and all of it came from one line that a single vendor 
 
 The bot identity layer moves nothing, and that is correct. isitagentready.com's `webBotAuth` check looks for a key directory, which a site publishes only when it signs.[^ch04-46] If you don't send automated traffic, leave it neutral.
 
+The third check belongs in this chapter more than anywhere else in the book. The visitors this policy decides about are the ones that would book a cabin for a person, and a policy can pass every check while refusing exactly them. So after changing robots.txt, walk the task once with your own agent: a fetcher acting for a guest should get the page, and if it gets a 403 you have just blocked a customer. One run, and it catches the mistake this chapter exists to prevent.
+
 ## Summary
 
 - Most AI crawling is for training (Radar, seven days to 2 November 2026), while user-triggered fetches are small in volume and high in value. "Block AI" or "allow AI" is the wrong unit of decision. The right unit is the purpose.
@@ -412,6 +414,17 @@ The bot identity layer moves nothing, and that is correct. isitagentready.com's 
 - A user agent is a claim. Published IP ranges and reverse-then-forward DNS confirm the big operators by network. A Web Bot Auth signature (RFC 9421 plus a key directory) proves which operator sent a request, not which person, and only for keys you chose to trust.
 - Most sites should verify, not sign. Nordlys gives every request one label from the strongest evidence, blocks nobody for it, and uses it to pick a rate-limit bucket that explains itself in `RateLimit` headers.
 - Enforcement belongs at the edge and in authentication. Pay per crawl, TDMRep and licensing are in Appendix C.
+
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Product managers | Make the four access decisions (search, AI answers, agents acting for a person, training) with the logs open. |
+| Content and SEO | Own the robots.txt groups and the Content Signals line, and review them when a vendor changes a token. |
+| Security | Verify claims by network and signature rather than by user agent, and set the rate-limit buckets per class. |
+| Developers | Generate the policy from one source, serve it at the edge, and label every request with the evidence it carries. |
+| Analytics | Report 403 and 429 rates per class, because that is where a policy mistake shows up first. |
+
 
 [^ch04-1]: "AI Insights," Cloudflare Radar, https://radar.cloudflare.com/ai-insights (data for 26 October to 2 November 2026, including the "Adoption of AI agent standards" widget, retrieved November 2026).
 [^ch04-2]: M. Koster, G. Illyes, H. Zeller, L. Sassman, "RFC 9309: Robots Exclusion Protocol," RFC Editor, September 2022, https://www.rfc-editor.org/rfc/rfc9309.html (retrieved November 2026).
@@ -432,7 +445,7 @@ The bot identity layer moves nothing, and that is correct. isitagentready.com's 
 [^ch04-17]: P. Keller, M. Thomson, "A Vocabulary For Expressing AI Usage Preferences," draft-ietf-aipref-vocab-08, 14 September 2026, https://www.ietf.org/archive/id/draft-ietf-aipref-vocab-08.txt (retrieved November 2026).
 [^ch04-18]: G. Illyes, M. Thomson, "Associating AI Usage Preferences with Content in HTTP," draft-ietf-aipref-attach-05, 19 August 2026, https://www.ietf.org/archive/id/draft-ietf-aipref-attach-05.txt (retrieved November 2026).
 [^ch04-19]: K. Kelley, "Machine-Readable Training Preference Signal," draft-kelley-aipref-training-preference-signal-00, 30 October 2026, IETF Datatracker, https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/ (retrieved November 2026).
-[^ch04-20]: Lighthouse 13.6.0 source, `core/audits/seo/robots-txt.js`, GitHub, https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/seo/robots-txt.js (read in the npm package lighthouse@13.6.0, retrieved November 2026).
+[^ch04-20]: Lighthouse 13.9.1 source, `core/audits/seo/robots-txt.js`, GitHub, https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/seo/robots-txt.js (read in the npm package lighthouse@13.9.1, retrieved 23 December 2026).
 [^ch04-21]: "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications," Google Search Central, https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag (retrieved November 2026).
 [^ch04-22]: "New controls for website owners in Search," Google The Keyword, https://blog.google/products-and-platforms/products/search/new-controls-website-owners/ (retrieved November 2026).
 [^ch04-23]: "AI Crawl Control," Cloudflare documentation, https://developers.cloudflare.com/ai-crawl-control/, and "Analyze AI traffic," https://developers.cloudflare.com/ai-crawl-control/features/analyze-ai-traffic/ (retrieved November 2026).
@@ -462,3 +475,4 @@ The bot identity layer moves nothing, and that is correct. isitagentready.com's 
 [^ch04-47]: "web-bot-auth", Cloudflare on GitHub, https://github.com/cloudflare/web-bot-auth (retrieved November 2026).
 [^ch04-48]: Google agent key directory, https://agent.bot.goog/.well-known/http-message-signatures-directory, fetched on 2 November 2026 (retrieved November 2026).
 [^ch04-49]: R. Polli et al., "RateLimit header fields for HTTP", draft-ietf-httpapi-ratelimit-headers-11, May 2026, https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/ (retrieved November 2026).
+

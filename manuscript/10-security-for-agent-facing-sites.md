@@ -1,4 +1,4 @@
-# Chapter 10: Security for agent-facing sites
+# Chapter 10: Security for agent-facing sites: prompt injection, tool poisoning and the rules that hold
 
 This chapter covers
 
@@ -470,7 +470,7 @@ Each entry records when, which channel, which method and tool, which client (the
 
 What the log leaves out is as deliberate. It records no arguments: no references, no email addresses, no free text. Arguments are where personal data lives, and a security log that collects personal data needs its own legal basis and retention rules (Chapter 11 is about exactly those). If you need arguments for a specific investigation, log a hash or a truncated form, and decide the retention period before the first incident, not during it.
 
-The layer also emits each entry as an `agent.action` event, so Chapter 12's traffic analysis sees agent behaviour next to the raw request logs. Three alerts are worth setting up on day one: a burst of `denied` entries (someone is probing for tools), a run of `tool-error` results on `get_booking` from one client (someone is guessing references), and any `cancel_booking` volume above your normal daily rate.
+The layer also emits each entry as an `agent.action` event, so Chapter 13's traffic analysis sees agent behaviour next to the raw request logs. Three alerts are worth setting up on day one: a burst of `denied` entries (someone is probing for tools), a run of `tool-error` results on `get_booking` from one client (someone is guessing references), and any `cancel_booking` volume above your normal daily rate.
 
 ## Testing it
 
@@ -495,6 +495,17 @@ Here is the honest scorecard for this chapter. Neither of the book's two graders
 - Treat your published tools as a supply chain: deny calls to tools without a policy entry, and pin tool definitions so a changed description fails a test until someone reviews it.
 - Log every agent action without its arguments, and alert on probing, guessing and unusual cancellations. Neither grader measures this chapter, and your tests are the scorecard.
 
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Security | Threat-model with OWASP's two lists and the Rule of Two, then enforce authorization in the handler. |
+| Developers | Clean and label third-party text once, at the boundary every channel reads from. |
+| Content and SEO | Reviews and user content are the carrier: moderation is a security control, not only a quality one. |
+| QA | Pin tool definitions and fail the build when a description changes without review. |
+| Product managers | Fund the confirmations: the server, not the model's goodwill, is what stops a wrong action. |
+
+
 [^ch10-1]: Nathan Parker, "Architecting Security for Agentic Capabilities in Chrome," Google Security blog, 8 December 2025, https://blog.google/security/architecting-security-for-agentic/ (retrieved November 2026).
 [^ch10-2]: "OpenAI says prompt injections that can trick AI browsers may never be fully 'solved'," Fortune, 23 December 2025, https://fortune.com/2025/12/23/openai-ai-browser-prompt-injections-cybersecurity-hackers/ (retrieved November 2026). The quote is from OpenAI's post "Continuously hardening ChatGPT Atlas against prompt injection", which refused our direct fetch.
 [^ch10-3]: Simon Willison, "Dane Stuckey (OpenAI CISO) on prompt injection risks for ChatGPT Atlas," simonwillison.net, 22 October 2025, https://simonwillison.net/2025/Oct/22/openai-ciso-on-atlas/ (retrieved November 2026).
@@ -518,3 +529,4 @@ Here is the honest scorecard for this chapter. Neither of the book's two graders
 [^ch10-21]: "Tool Annotations as Risk Vocabulary: What Hints Can and Can't Do," Model Context Protocol blog, 16 March 2026, https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/ (retrieved November 2026).
 [^ch10-22]: "MCP Security Notification: Tool Poisoning Attacks," Invariant Labs, https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks (retrieved November 2026).
 [^ch10-23]: "Streamable HTTP," Model Context Protocol specification 2026-07-28, https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http (retrieved November 2026).
+

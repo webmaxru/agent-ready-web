@@ -20,11 +20,11 @@ You could ask whether it is too early for a book like this. Most of the standard
 
 The first reason is that agents became regular visitors. Cloudflare Radar, which sees a large share of the web's traffic, shows AI bots and crawlers as a steady part of it, and the big AI companies now document separate crawlers for training, for search and for fetching a page because a person asked a question about it.[^pre-3] Chapter 1 has the numbers. In simple words: if you run a public website, agents already visit it, whether or not you did anything for them.
 
-The second reason is that "agent-ready" became measurable. In April 2026 Cloudflare launched isitagentready.com, which scans a site for the files and headers agents look for. In May 2026 Lighthouse, the auditing tool built into Chrome, added an Agentic Browsing category that checks a page the way a browsing agent experiences it.[^pre-4] The two graders measure different things and sometimes disagree, but together they turned a vague idea into scores a team can track. This book uses both of them from Chapter 2 to Chapter 12.
+The second reason is that "agent-ready" became measurable. In April 2026 Cloudflare launched isitagentready.com, which scans a site for the files and headers agents look for. In May 2026 Lighthouse, the auditing tool built into Chrome, added an Agentic Browsing category that checks a page the way a browsing agent experiences it.[^pre-4] The two graders measure different things and sometimes disagree, but together they turned a vague idea into scores a team can track. This book uses both of them from Chapter 2 to the last chapter, with your own agent as a third check.
 
 The third reason is that the platforms started moving for you. In 2026 a large e-commerce platform began shipping WebMCP tools and commerce protocol files on its stores by default, and CDNs and hosting providers added switches for agent verification, Markdown versions of pages and crawler controls.[^pre-5] When your platform can turn something on for you, the important skill is knowing what it does, whether you want it and how to check that it works. That is what this book is for.
 
-And yes, things will change. Appendix B lists every standard in this book with its status and date and explains how to read where it stands, and Chapter 12 turns that into a habit for your team. Every claim in this book carries the date it was true and the source it came from, so you can check it again.
+And yes, things will change. Appendix B lists every standard in this book with its status and date and explains how to read where it stands, and Chapter 14 turns that into a habit for your team. Every claim in this book carries the date it was true and the source it came from, so you can check it again.
 
 ## Who this book is for
 
@@ -38,7 +38,7 @@ You do not need to know anything about AI to read this book. You need to know ho
 
 Everything in this book was tested in November 2026. The running example, Nordlys Cabins, is a small booking site that you can run on your own machine, and every chapter adds one layer to it with tests that pass. Every number has a source and a date. When the evidence is thin, I say so. When a vendor says a technique does nothing for its product, I say that too, even if the technique still helps elsewhere. And when I give an opinion, I tell you it is one.
 
-I also used the methods this book teaches on the book itself. Its web edition publishes Markdown versions of every page, an llms.txt, structured data and WebMCP tools, and Chapter 12 reports how it scores in both graders.
+I also used the methods this book teaches on the book itself. Its web edition publishes Markdown versions of every page, an llms.txt, structured data and WebMCP tools, and Chapter 14 reports how it scores in both graders.
 
 ## Thanks
 
@@ -52,3 +52,4 @@ Oslo, November 2026
 [^pre-3]: Cloudflare Radar, "AI Insights", https://radar.cloudflare.com/ai-insights, and OpenAI, "Overview of OpenAI Crawlers", https://platform.openai.com/docs/bots (both retrieved November 2026).
 [^pre-4]: Cloudflare blog, "Introducing the Agent Readiness score. Check to see if your site is agent-ready", 17 April 2026, https://blog.cloudflare.com/agent-readiness/, and Lighthouse release notes for v13.2.0 (1 May 2026), https://github.com/GoogleChrome/lighthouse/releases (both retrieved November 2026).
 [^pre-5]: Scans made for this book on 2 November 2026 (see Chapter 1), and Cloudflare blog, "Introducing Markdown for Agents", 12 February 2026, https://blog.cloudflare.com/markdown-for-agents/ (retrieved November 2026).
+

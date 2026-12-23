@@ -8,13 +8,13 @@ This book is for the whole web team: front-end, full-stack and back-end develope
 
 ## How this book is organised: a roadmap
 
-The book has 12 chapters in three parts, plus four appendices.
+The book has 14 chapters in three parts, plus four appendices.
 
-**Part 1, Seen and read**, is about the layers every site needs. Chapter 1 looks at who visits a website today, what "agent-ready" means as six layers, how to decide which layers you need, and introduces Nordlys Cabins and the two graders. Chapter 2 makes one page agent-ready end to end, with a first look at your own logs. Chapter 3 shows how agents see a page: the HTML, the accessibility tree and the screenshot, and what client-side rendering does to them. Chapter 4 decides who gets in, with robots.txt, Content Signals and AI Preferences, and checks the claims with IP ranges, reverse DNS and Web Bot Auth. Chapter 5 makes content readable: structured data that stays true to the page, Markdown by content negotiation, llms.txt and sitemaps.
+**Part 1, Seen and read**, is about the layers every site needs. Chapter 1 looks at who visits a website today, what "agent-ready" means as six layers, what the work is worth, how to decide which layers you need, and introduces Nordlys Cabins and the three checks. Chapter 2 makes one page agent-ready end to end, with a first look at your own logs. Chapter 3 shows how agents see a page: the HTML, the accessibility tree and the screenshot, and what client-side rendering does to them. Chapter 4 decides who gets in, with robots.txt, Content Signals and AI Preferences, and checks the claims with IP ranges, reverse DNS and Web Bot Auth. Chapter 5 makes content readable: structured data that stays true to the page, Markdown by content negotiation, llms.txt and sitemaps.
 
 **Part 2, Letting agents act**, is about capabilities for reading and for guests. Chapter 6 chooses the right agent interface for a site. Chapter 7 designs tools that agents can actually use, with a first threat model. Chapter 8 builds server-side tools, a plain API and an MCP server, and announces them through Link headers, the API catalog, MCP server cards, OAuth metadata, Agent Skills and the ARD manifest. Chapter 9 puts tools into the page with WebMCP.
 
-**Part 3, Trust and production**, is about running it safely. Chapter 10 covers security for agent-facing sites. Chapter 11 handles agents acting for users: OAuth and delegated access, consent, the human in the loop, the agent-safe checkout and the two ways a shop can let an agent buy. Chapter 12 tests and measures agent-readiness in production and ends with a roadmap for your team.
+**Part 3, Trust and production**, is about running it safely. Chapter 10 covers security for agent-facing sites. Chapter 11 handles agents acting for users: OAuth and delegated access, consent, the human in the loop, the agent-safe checkout and the two ways a shop can let an agent buy. Chapter 12 keeps the work alive with tests: deterministic checks that gate a merge and agent evals that report a rate. Chapter 13 measures what agents actually do in production, from your own logs. Chapter 14 is a short closing chapter: how the standards move, a roadmap for your team over four quarters, and the web edition of this book scored by both graders.
 
 The appendices are for reference: Appendix A is a checklist per role, Appendix B lists every file, header and standard with its status and date (including the commerce protocols), Appendix C covers pay per crawl and content licensing, and Appendix D is a glossary with resources.
 
@@ -25,18 +25,18 @@ You can read the book from cover to cover, and the chapters build on each other 
 | Your goal | Read |
 | --- | --- |
 | Understand the topic in one afternoon | Chapters 1 and 2, then the summaries at the end of each chapter |
-| Make a content site readable by agents | Chapters 2 to 5, then 12 |
+| Make a content site readable by agents | Chapters 2 to 5, then 12 and 13 |
 | Let agents book, buy or do things on your site | Chapters 2, 3, 6 to 9, then 10 and 11 |
 | Decide what to build (product and architecture) | Chapters 1 and 6, then the chapters 6 points you to |
 | Secure and govern agent access | Chapters 4, 10 and 11 |
-| Put agent-readiness into CI and dashboards | Chapters 2 and 12 |
+| Put agent-readiness into CI and dashboards | Chapters 2, 12 and 13 |
 | Already read *Tools, Not Clicks* | Skim Chapter 9, read everything else |
 
 Two chapters are worth everyone's time. Chapter 2 shows the whole loop (measure, change one layer, measure again) on a single page, and Chapter 6 is where a team decides what to build.
 
 ## The scorecard
 
-From Chapter 2 on, every layer chapter re-runs two graders against Nordlys Cabins and reports what moved. The first is isitagentready.com from Cloudflare, which checks the discovery files and headers a site publishes and sums them up as a level from 0 to 5. The second is the Agentic Browsing category of Lighthouse, which audits a page as a browsing agent experiences it (the accessibility tree, layout stability, WebMCP tools, llms.txt). The two measure different things, so they sometimes disagree, and the book explains why each time. Treat the scores as a progress bar, not as the goal.
+From Chapter 2 on, every chapter that adds a layer reports what the checks say: the two public graders re-run against Nordlys Cabins, the check ids that moved are named, and where it is cheap your own agent walks the task again. The first grader is isitagentready.com from Cloudflare, which checks the discovery files and headers a site publishes and sums them up as a level from 0 to 5. The second is the Agentic Browsing category of Lighthouse, which audits a page as a browsing agent experiences it (the accessibility tree, layout stability, WebMCP tools, llms.txt). The third is your own agent, given a task your business cares about, which is the only one of the three that ever tries to do anything. The graders measure different things, so they sometimes disagree, and the book explains why each time. Treat the scores as a progress bar, not as the goal, and treat a task your agent cannot finish as the most useful result of the three.
 
 ## Conventions
 
@@ -79,12 +79,14 @@ Table 0.1 The chapters and their demos
 | 9 | `09-webmcp` | none |
 | 10 | `10-security` | `10-security-for-agent-facing-sites` |
 | 11 | `11-commerce`, `11-oauth`, `11-consent` | `11-agents-acting-for-users` |
-| 12 | `12-agent-analytics` | `12-testing-and-measuring-in-production` |
+| 12 | none | `12-testing-agent-readiness` |
+| 13 | `13-agent-analytics` | `13-measuring-agent-traffic` |
+| 14 | none | none |
 | Appendix B | none | `appendix-b-reference` |
 
-Chapter 7's layer adds a tool and a lint audit to the MCP server of Chapter 8, so its effect shows from `--upto=8` on. Chapter 2 also uses the log classifier of Chapter 12 for a first look at your own logs.
+Chapter 7's layer adds a tool and a lint audit to the MCP server of Chapter 8, so its effect shows from `--upto=8` on. Chapter 2 also uses the log classifier of Chapter 13 for a first look at your own logs.
 
-**Standalone demos** (`chapters/<chapter>/`) are small, separate projects for chapters that need a tool of their own, such as the log classifier in Chapter 12 or the decision helper in Chapter 6. Most of them have no dependencies.
+**Standalone demos** (`chapters/<chapter>/`) are small, separate projects for chapters that need a tool of their own, such as the log classifier in Chapter 13 or the decision helper in Chapter 6. Most of them have no dependencies.
 
 To run Nordlys Cabins, you need Node.js 24 or later (Node.js 26, the current LTS line, is what the demos' continuous integration uses for browser tests):
 
@@ -117,13 +119,13 @@ The book was written and tested in November 2026. These are the main versions:
 | Hono and its Node.js server | 4.13.16 and 2.1.6 |
 | Playwright | 1.64.1 |
 | Chrome for Testing (Lighthouse and browser probes) | 156 |
-| Lighthouse (Agentic Browsing category) | 13.6.0 |
+| Lighthouse (Agentic Browsing category) | 13.9.1 |
 | Model Context Protocol | revision 2026-07-28 |
 | WebMCP | Draft Community Group Report of 2 November 2026, Chrome origin trial 149 to 162 |
 | schema.org | 30.1 |
 | Web Bot Auth | `draft-ietf-webbotauth-httpsig-protocol-01` |
 
-Chapters that use other packages name their versions where they use them. Chapter 12 and Appendix B explain how to keep track of what changes.
+Chapters that use other packages name their versions where they use them. Chapter 14 and Appendix B explain how to keep track of what changes.
 
 ## Errata and feedback
 
@@ -131,3 +133,4 @@ Agent-readiness moves fast, and some details in this book will be out of date by
 
 [^atb-1]: Agent-ready web demos, https://github.com/webmaxru/agent-ready-web-demos (state of 2 November 2026).
 [^atb-2]: The web edition of this book, https://agent-ready-web.salnikov.no, and Maxim Salnikov on LinkedIn, https://www.linkedin.com/in/webmax/.
+

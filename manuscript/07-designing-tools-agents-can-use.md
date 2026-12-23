@@ -1,4 +1,4 @@
-# Chapter 7: Designing tools agents can actually use
+# Chapter 7: Designing tools agents can actually use: names, schemas, errors and an eval
 
 This chapter covers
 
@@ -445,6 +445,17 @@ Bottomline: a description asks, the handler decides. In the eval, the descriptio
 - Measure with a lint and an eval: a fresh backend per episode, deterministic checks, real models, and failures read by a human. In ours, the redesigned tools raised four small models from 18–45 to 52–55 passed tasks out of 55, and the failures that remained showed where the server and the person must take over.
 - Start every tool with a threat model: no single tool should combine untrusted input, personal data and a state change, and authorization lives in the handler, not in the description.
 
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Developers | Write the name, description and input schema as the interface, then test them with real models. |
+| Product managers | Read the eval table: it is the evidence for how much tool design changes task success. |
+| Designers | Granularity follows the guest's decisions; a tool that hides a decision the person must make is a design bug. |
+| Security | Start the threat model with the Rule of Two: no tool with untrusted input, personal data and a state change at once. |
+| QA | Run the lint and the eval, with a fresh backend per episode and a human reading the failures. |
+
+
 [^ch07-1]: The layer `nordlys-cabins/layers/07-tool-design/` and the harness `chapters/07-designing-tools-agents-can-use/` (results in `results/`), webmaxru/agent-ready-web-demos, GitHub, https://github.com/webmaxru/agent-ready-web-demos (retrieved November 2026).
 [^ch07-2]: "Tools", Model Context Protocol specification, revision 2026-07-28, https://modelcontextprotocol.io/specification/2026-07-28/server/tools (retrieved November 2026). Sections "Tool Names", "Structured Content", "Error Handling" and the security considerations on annotations and the human in the loop.
 [^ch07-3]: "Extend your agent with tools from a REST API (preview)", Microsoft Copilot Studio documentation, https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api, and "Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models", AWS documentation, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html (retrieved November 2026).
@@ -461,3 +472,4 @@ Bottomline: a description asks, the handler decides. In the eval, the descriptio
 [^ch07-14]: "Agents Rule of Two: A Practical Approach to AI Agent Security," Oso, https://www.osohq.com/learn/agents-rule-of-two-a-practical-approach-to-ai-agent-security (retrieved November 2026). Meta's original post at ai.meta.com refused our fetch.
 [^ch07-15]: "LLM Prompt Injection Prevention Cheat Sheet," OWASP Cheat Sheet Series, https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html (retrieved November 2026).
 [^ch07-16]: "Security Best Practices," Model Context Protocol documentation for version 2026-07-28, https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices (retrieved November 2026).
+

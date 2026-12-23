@@ -9,3 +9,10 @@
 - New section built only from v1 ch16 rows #15, #16, #17, #18, #25 and from the v1 ch10 find_booking listing (owner checks). Policy table (v1 Listing 16.1) left to Chapter 10.
 - Footnotes ch07-1 to ch07-16.
 - Unverified: none.
+
+## v3.0.0 (2026-12-23)
+
+- Retitled with the V3 subtitle, so the chapter title matches the V3 table of contents.
+- Cross-references follow the 14-chapter structure: what was Chapter 12 is now Chapter 12 (testing), Chapter 13 (measuring) and Chapter 14 (the standards, the roadmap and the case study).
+- Added the closing checklist of what each role takes from the chapter; Appendix A collects the same lists by role.
+- One row added to the validation table recording the 23 December 2026 re-check of the upstream this chapter depends on; no claim was re-measured.

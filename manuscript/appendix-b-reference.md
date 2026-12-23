@@ -42,7 +42,7 @@ Table B.2 Paths
 | `/mcp` (any path) | Streamable HTTP endpoint of an MCP server | MCP 2026-07-28 | 8 |
 | `/.well-known/mcp/server-card.json` | MCP server card, the path today's scanner reads | SEP-1649, superseded by SEP-2127, which puts the card at `<endpoint>/server-card`. Not registered | 8 |
 | `/.well-known/ard.json` | Agentic Resource Discovery manifest | ARD v0.91, Proposal, 26 Aug 2026. Not registered | 8 |
-| `/.well-known/ai-catalog.json` | AI Catalog, named in SEP-2127 | Status contested. Lighthouse 13.6.0 flags it as a legacy ARD location | 8 |
+| `/.well-known/ai-catalog.json` | AI Catalog, named in SEP-2127 | Status contested. Lighthouse 13.6.0 flagged it as a legacy ARD location; 13.9.1 only warns when both locations serve different manifests | 8 |
 | `/.well-known/agent-skills/index.json` | An index of Agent Skills | Agent Skills Discovery RFC v0.2.0, vendor proposal. Not registered | 8 |
 | `/.well-known/agent-card.json` | A2A Agent Card | A2A 1.0. Permanent, registered 1 Aug 2025 | 6 |
 | `/auth.md` | How agents authenticate, in plain language | Vendor proposal (WorkOS) | 8, 11 |
@@ -108,7 +108,7 @@ Table B.5 isitagentready.com checks (2 November 2026)
 | `webMcp`, `ard`, `dnsAid` | Tools on the page, an ARD manifest, DNS records under `_agents` | None | 8, 9 |
 | `ucp`, `acp`, `x402`, `mpp`, `ap2` | Commerce documents and payment routes | Not scored (shops only) | 11, App. C |
 
-Table B.6 Lighthouse 13.6.0 Agentic Browsing audits (27 October 2026)
+Table B.6 Lighthouse 13.9.1 Agentic Browsing audits (19 December 2026)
 
 | Audit id | Scoring | Ch. |
 |---|---|---|
@@ -124,7 +124,7 @@ The category has no 0 to 100 score. It needs Chrome 150 or later, and the WebMCP
 
 ## Agent commerce protocols
 
-Table B.7 lines up the commerce protocols that Chapter 11 discusses. Almost everything here is a draft, a beta or a version 0.x. The Radar column counts domains among the 115,468 that Cloudflare Radar scanned.[^appB-11]
+Table B.7 lines up the commerce protocols that Chapter 11 discusses. Almost everything here is a draft, a beta or a version 0.x. The Radar column counts domains among the 113,857 that Cloudflare Radar scanned.[^appB-11]
 
 Table B.7 Agent commerce protocols in November 2026
 
@@ -157,3 +157,4 @@ With every layer switched on, Nordlys serves most of the rows above. It delibera
 [^appB-10]: Chrome for Developers, "Agentic browsing scoring", https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring, and the Lighthouse v13.6.0 release notes and source, https://github.com/GoogleChrome/lighthouse/releases/tag/v13.6.0 (both retrieved November 2026).
 [^appB-11]: “AI Insights: Adoption of AI agent standards”, Cloudflare Radar, https://radar.cloudflare.com/ai-insights#adoption-of-ai-agent-standards, data dated 2 November 2026, including the Ecommerce and Travel domain categories (retrieved November 2026).
 [^appB-12]: Measured with the demos repository's `chapters/appendix-b-reference/check-reference.mjs` against Nordlys Cabins with all layers switched on, 2 November 2026.
+

@@ -40,6 +40,7 @@ v2.0.0 draft, lead task 257dd4d0, 2026-11-04. Rows carried unchanged from the v1
 | 34 | Neither isitagentready nor Lighthouse Agentic Browsing checks tool authorization, review cleaning or logging | VERIFIED | https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring | 2026-11-02 | R1 check lists (both graders) | v1 ch16 #34 |
 | 35 | Listing 16.1 policy.js identical to demo; 16.2, 16.4, 16.5, 16.7–16.11 contiguous excerpts; 16.3 identical to a fresh run of scan-page.mjs | VERIFIED | demos/ (local diff) | 2026-11-02 | Pass 3: 16.1 refreshed after policy.js gained the Chapter 14/12/17 tools | v1 ch16 #35 |
 | 36 | Tests passed with Node 22.23 and 24.22, Playwright 1.64.1, Chromium 156.0.8078.4 | VERIFIED | local run | 2026-11-02 | W6b rerun | v1 ch16 #36 |
+| 37 | v3.0.0 re-check, 2026-12-23: The OWASP Top 10 for LLM Applications page is reachable; the MCP and WebMCP repositories moved (commits of 22 Dec 2026) without changing the guidance this chapter cites. The chapter's claims keep their November 2026 dates; nothing in this change re-measured the book's data. | VERIFIED | https://genai.owasp.org/llm-top-10/ | 2026-12-23 | added for the v3.0.0 restructure | - |
 
 ### Figures
 
@@ -58,3 +59,4 @@ v2.0.0 draft, lead task 257dd4d0, 2026-11-04. Rows carried unchanged from the v1
 - Listing 10.8 (v1 Listing 16.9)
 - Listing 10.9 (v1 Listing 16.11)
 - Listing 10.10 (v1 Listing 16.12)
+

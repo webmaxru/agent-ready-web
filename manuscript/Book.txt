@@ -14,9 +14,12 @@ part-2.md
 part-3.md
 10-security-for-agent-facing-sites.md
 11-agents-acting-for-users.md
-12-testing-and-measuring-in-production.md
+12-testing-agent-readiness.md
+13-measuring-agent-traffic-and-outcomes.md
+14-evolving-with-the-standards.md
 appendix-a-checklist-by-role.md
 appendix-b-reference.md
 appendix-c-pay-per-crawl-and-licensing.md
 appendix-d-glossary-and-resources.md
 about-the-author.md
+
