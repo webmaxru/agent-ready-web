@@ -8,3 +8,19 @@
 - Cut: crawl-to-refer June 2025 range, Anthropic pixel-coordinates quote, top-bots and crawl-per-referral table rows, the isitagentready API/MCP paragraph, Lighthouse failing on Chrome/Vercel/isitagentready, the wildcard AI-rules point, Radar e-commerce counts, Cloudflare managed robots.txt 3.8M domains, the 16,180 vs 3,150 token example, the PWA history paragraph, /__layers, "Why layers" second paragraph, the "skim" column.
 - New: "Deciding how far to go" (five ambitions: read, find, act as guest, act for member, pay) is editorial framing over existing material, no new facts. Backed by v1 ch13 #30, #31, #32, #35 and v1 ch1 #42.
 - Unverified: nothing new.
+
+## v3.0.0 (2026-12-23)
+
+- Retitled with the V3 subtitle, so the chapter title matches the V3 table of contents.
+- Cross-references follow the 14-chapter structure: what was Chapter 12 is now Chapter 12 (testing), Chapter 13 (measuring) and Chapter 14 (the standards, the roadmap and the case study).
+- Added the closing checklist of what each role takes from the chapter; Appendix A collects the same lists by role.
+- One row added to the validation table recording the 23 December 2026 re-check of the upstream this chapter depends on; no claim was re-measured.
+- New section, "What the work is worth, and when to close the door": the four measures the book can support (completed tasks, the cost of an answer, what comes back, what you spend on the wrong visitors), where the evidence stops, and the case for restricting training crawlers. Absorbs the old "Does it pay off?" subsection, which is gone from "Where the web is in November 2026".
+- "Two graders, two definitions" became "Three checks, three definitions", with a new subsection "Your own agent" on the scripted walk, a real browsing agent and your own client, and on what the third check does and does not give you. "How this book uses the graders" became "How this book uses the three checks".
+- The chapter covers list and the summary gained the business case and the third check.
+
+## v3.0.1 data refresh (2026-12-23)
+
+- Figures replaced with the readings taken on 23 December 2026. Validation row 55 records the claim, the sources and the date.
+- Prose adjusted only where a number moved enough to change how the sentence reads; where the direction of the argument changed, the sentence now says what the new reading shows rather than keeping the old number.
+- References to the offline web edition were left untouched, by the author's decision of 23 December 2026.

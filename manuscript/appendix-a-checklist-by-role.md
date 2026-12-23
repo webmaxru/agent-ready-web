@@ -23,7 +23,7 @@ Table A.1 The twelve-item minimum
 | 9 | Serve Markdown for `Accept: text/markdown`, with `Vary: Accept` | 5 | IIAR `markdownNegotiation` |
 | 10 | Send `Link` headers from the homepage to the Markdown alternate and your sitemap or API catalog | 5 | IIAR `linkHeaders` |
 | 11 | Publish an llms.txt with an H1, a one-line summary and links to your most useful pages | 5 | LH `llms-txt` |
-| 12 | Put both graders in CI and review agent traffic in your logs once a month | 12 | All |
+| 12 | Put both graders in CI and review agent traffic in your logs once a month | 12, 13 | All |
 
 > **Tip:** Items 5, 6 and 7 are often a single setting in your CDN or platform (Chapter 6). In my scans on 2 November 2026, vercel.com shipped Markdown negotiation, an API catalog, OAuth discovery, Agent Skills and an ARD manifest, and still sat at Level 1 because its robots.txt had no `Content-Signal` line.
 
@@ -61,13 +61,13 @@ Back end and full stack:
 - List the three to five tasks a person might delegate to an agent on your site, choose the door for each with the decision trees, and check what your platform already ships (Ch. 6).
 - Decide which actions need a human confirmation every time, and whether agents may buy at all (Ch. 11).
 - Write goals as named checks and user outcomes, not grader levels, and record which checks don't apply to your site and why (Ch. 1, 6 and 12).
-- Add agent tasks to the definition of done, and put the standards watch list in the quarterly plan (Ch. 12).
+- Add agent tasks to the definition of done, and put the standards watch list in the quarterly plan (Ch. 14).
 
 ## Architects
 
 - Keep one source of truth for actions that every interface calls, and document where each layer runs: origin, edge or platform (Ch. 6 and 8).
 - Design delegated-access scopes around user tasks, use an existing identity provider and require resource indicators (Ch. 11, IIAR `oauthDiscovery`).
-- Define a versioning policy for tools and APIs, and keep a record of which draft of each standard you implemented, and when (Ch. 12, Appendix B).
+- Define a versioning policy for tools and APIs, and keep a record of which draft of each standard you implemented, and when (Ch. 14, Appendix B).
 
 ## QA
 
@@ -85,9 +85,10 @@ Back end and full stack:
 ## Analytics
 
 - Classify server-log traffic into humans, search crawlers, AI crawlers, user-triggered fetchers and browser agents, and confirm identity before you report a bot by name (Ch. 2, 4 and 12).
-- Track AI referrals as their own channel, with crawl-to-referral ratios per AI company (Ch. 12).
-- Count agent task outcomes (tool calls, completed bookings, failed attempts, declined confirmations) and report per-check grader results next to them (Ch. 12).
+- Track AI referrals as their own channel, with crawl-to-referral ratios per AI company (Ch. 13).
+- Count agent task outcomes (tool calls, completed bookings, failed attempts, declined confirmations) and report per-check grader results next to them (Ch. 13).
 
 ## Using the checklists
 
 Give every item an owner's name and a date, not just a role. Then re-run the graders after each batch and write down which checks moved. When a check doesn't move, the platform or the CDN usually overrides what you changed, which is what the CI checks of Chapter 12 catch.
+

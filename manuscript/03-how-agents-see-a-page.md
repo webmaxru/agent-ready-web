@@ -1,5 +1,5 @@
 {sample: false}
-# Chapter 3: How agents see a page
+# Chapter 3: How agents see a page: the accessibility tree, semantic HTML and the 33 rules behind the audit
 
 This chapter covers
 
@@ -547,6 +547,17 @@ Bottomline: everything in this chapter is accessibility work. If your team alrea
 - Client-rendered apps lose fetch-only agents and early readers. Render the key content and controls on the server, keep hydration from changing the page, and make the key task work as a plain HTML form.
 - Stable layout is part of perception. Sized images, server-rendered content and no overlays over actions keep an agent's view valid between reading and acting.
 
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Developers | Fix the 33 axe rules on your key templates, then render the critical content and controls on the server. |
+| Designers | Treat the accessibility tree as the design output: names, roles, states and order are what an agent reads. |
+| QA | Snapshot the ARIA tree of every key form and fail the build when an interactive node loses its name. |
+| Content and SEO | Headings and landmarks are structure, not decoration: one `h1` and one `main` per page. |
+| Architects | Budget for the client-rendering decision now, because fetch-only agents never see what hydration adds. |
+
+
 [^ch03-1]: web.dev, "Build agent-friendly websites", updated 1 April 2026, https://web.dev/articles/ai-agent-site-ux (retrieved 2 November 2026).
 [^ch03-2]: Anthropic, "Browser use tool", https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool (retrieved 2 November 2026).
 [^ch03-3]: Zenity Labs, "Perplexity Comet: a reversing story", 11 February 2026, https://labs.zenity.io/post/perplexity-comet-a-reversing-story (retrieved 2 November 2026). This is a third-party analysis, not vendor documentation.
@@ -568,3 +579,4 @@ Bottomline: everything in this chapter is accessibility work. If your team alrea
 [^ch03-19]: Lighthouse 13.6.0 source, `core/audits/agentic/agent-accessibility-tree.js`, the `TARGET_RULES` list, https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/agentic/agent-accessibility-tree.js (retrieved 2 November 2026).
 [^ch03-20]: Chrome for Developers, "Agentic Browsing scoring", https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring (retrieved 2 November 2026).
 [^ch03-21]: Deque, "axe-core API documentation", section on result types, https://github.com/dequelabs/axe-core/blob/develop/doc/API.md (retrieved 2 November 2026).
+

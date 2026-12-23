@@ -9,3 +9,17 @@
 - Cut: crawl-to-refer (ch1 has it), "Dead ends to skip", Bytespider, ai.robots.txt, Cloudflare Markdown for Agents Content-Signal warning (belongs to ch5), RFC 9421 explainer, jafar draft, body and nonce limits, the operator tip, both role checklists, "What to watch", the ARD/Agentmap aside.
 - New: "made from your own logs" paragraph (points to the ch2 log run and Chapter 12). The Level 5 remark from v1 ch15 ("Nordlys can reach Level 5") was dropped because it contradicts v1 ch13 (Nordlys stops at Level 4), which v2 ch1 follows.
 - Unverified: nothing new.
+
+## v3.0.0 (2026-12-23)
+
+- Retitled with the V3 subtitle, so the chapter title matches the V3 table of contents.
+- Cross-references follow the 14-chapter structure: what was Chapter 12 is now Chapter 12 (testing), Chapter 13 (measuring) and Chapter 14 (the standards, the roadmap and the case study).
+- Added the closing checklist of what each role takes from the chapter; Appendix A collects the same lists by role.
+- One row added to the validation table recording the 23 December 2026 re-check of the upstream this chapter depends on; no claim was re-measured.
+- "What the graders see" became "What the checks say", and the section now ends with what the third check adds here: an agent acting for a guest should still get in after the policy change, and a 403 for that visitor is a blocked customer.
+
+## v3.0.1 data refresh (2026-12-23)
+
+- Figures replaced with the readings taken on 23 December 2026. Validation row 89 records the claim, the sources and the date.
+- Prose adjusted only where a number moved enough to change how the sentence reads; where the direction of the argument changed, the sentence now says what the new reading shows rather than keeping the old number.
+- References to the offline web edition were left untouched, by the author's decision of 23 December 2026.

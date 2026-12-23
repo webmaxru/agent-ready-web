@@ -7,3 +7,10 @@
 - Versioning paragraph (Deprecation/Sunset) placed here, as promised in the Chapter 8 editorial log.
 - Footnotes appB-1 to appB-12 (v1 appB-1..7 definitions reused, plus v1 ch20-3, ch20-4, ch20-24, ch12-1 and one measurement note). Validation: 54 rows.
 - Unverified: none.
+
+
+## v3.0.1 data refresh (2026-12-23)
+
+- Figures replaced with the readings taken on 23 December 2026. Validation row 55 records the claim, the sources and the date.
+- Prose adjusted only where a number moved enough to change how the sentence reads; where the direction of the argument changed, the sentence now says what the new reading shows rather than keeping the old number.
+- References to the offline web edition were left untouched, by the author's decision of 23 December 2026.

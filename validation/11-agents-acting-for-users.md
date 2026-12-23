@@ -139,6 +139,7 @@ v2.0.0 draft, lead task 257dd4d0, 2026-11-04. Rows carried unchanged from the v1
 | 137 | UCP order keeps `checkout_id` “for reconciliation”; adjustments include refunds, returns and disputes, append-only preferred. AP2 mandates “are stored as evidence of user consent”. Buyer consent extension covers data use and communication preferences | VERIFIED | https://ucp.dev/2026-08-25/specification/shopping/order/, …/payment/extensions/ap2-mandates/, …/shopping/extensions/buyer-consent/, read 4 Nov 2026 | 2026-11-04 | Verified (v2.1.0) (Tools, Not Clicks v2.1.0 validation, ch16 row 27) | new in v2 |
 | 138 | No specification says which channel an agent should prefer or which record a dispute relies on | OPINION | WebMCP Draft CG Report of 27 Oct 2026 and UCP 2026-08-25 checkout and order pages, read for this question 4 Nov 2026 | 2026-11-04 | Opinion based on the absence of such text, stated as an open question (Tools, Not Clicks v2.1.0 validation, ch16 row 28) | new in v2 |
 | 139 | Framing of the WebMCP/UCP question | VERIFIED | Francesco Marinoni Moretto, feedback to the author (Nov 2026); his Agentic Standards Map entries for UCP (verified 2 Nov 2026) and browser positions on WebMCP (verified 13 Oct 2026) | 2026-11-04 | Secondary source, credited. Every fact in the section was checked against the primary sources in rows 21–27 (Tools, Not Clicks v2.1.0 validation, ch16 row 29) | new in v2 |
+| 140 | v3.0.0 re-check, 2026-12-23: The MCP authorization page is reachable; the x402 repository's latest commit is dcd6d4f (22 Dec 2026). The chapter's claims keep their November 2026 dates; nothing in this change re-measured the book's data. | VERIFIED | https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization | 2026-12-23 | added for the v3.0.0 restructure | - |
 
 ### Figures
 
@@ -152,3 +153,5 @@ v2.0.0 draft, lead task 257dd4d0, 2026-11-04. Rows carried unchanged from the v1
 - Listing 11.1 (v1 Listing 14.2)
 - Listing 11.2 (v1 Listing 17.1)
 - Listing 11.3 (v1 Listing 17.6)
+
+| 141 | Data refresh, 2026-12-23: Radar commerce counts on 21 December 2026 of 113,857 domains: UCP 5,599 (4.9%), ACP 21, MPP 21, x402 15, AP2 8. | VERIFIED | https://radar.cloudflare.com/ai-insights | 2026-12-23 | data refresh for v3.0.1, measured by the book's agent | - |

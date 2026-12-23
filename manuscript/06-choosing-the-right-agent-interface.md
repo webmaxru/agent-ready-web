@@ -1,4 +1,4 @@
-# Chapter 6: Choosing the right agent interface
+# Chapter 6: Choosing the right agent interface: eight doors, five properties, one decision
 
 This chapter covers
 
@@ -68,15 +68,15 @@ Table 6.1 The eight agent interfaces compared (as of November 2026)
 
 ### Agents clicking
 
-You get this door for free, and that is both its charm and its problem. Browsing agents drive a real browser, read the page and click. Your site does nothing special for them, so the cost is zero and the reach is every browsing agent there is. Reliability is where it hurts: the agent has to work out which element is the date picker and whether the booking actually went through (Chapter 2 showed a form with no labels). It is also expensive for the agent: on Cloudflare Radar in the week to 2 November 2026, AI bots received HTML 73.2% of the time and Markdown less than 0.1%, and serving Markdown instead of HTML cut the median response to 7.9% of its original size.[^ch06-2]
+You get this door for free, and that is both its charm and its problem. Browsing agents drive a real browser, read the page and click. Your site does nothing special for them, so the cost is zero and the reach is every browsing agent there is. Reliability is where it hurts: the agent has to work out which element is the date picker and whether the booking actually went through (Chapter 2 showed a form with no labels). It is also expensive for the agent: on Cloudflare Radar in the week to 23 December 2026, AI bots received HTML 64.4% of the time and Markdown 0.24%, and serving Markdown instead of HTML cut the median response to 6.5% of its original size.[^ch06-2]
 
-Control is low, and maintenance is hidden, which is the worst kind. Every redesign can break an agent's way through your site, and nobody on your team will know until the logs (Chapter 12) or a confused customer tell you. Bottomline: clicking is the baseline you cannot turn off and should not try to. The rest of this chapter is about how much you add on top of it.
+Control is low, and maintenance is hidden, which is the worst kind. Every redesign can break an agent's way through your site, and nobody on your team will know until the logs (Chapter 13) or a confused customer tell you. Bottomline: clicking is the baseline you cannot turn off and should not try to. The rest of this chapter is about how much you add on top of it.
 
 ### Markup and content formats
 
 Semantic HTML, labels and a well-formed accessibility tree are the cheapest layer in the book, because most of the work is the same work you do for accessibility anyway. Chrome's own toolkit post says agents "rely on the accessibility tree" as their "primary data model".[^ch06-3] Good markup makes clicking far more reliable, but the agent still has to plan its way through your pages, so I rate reliability as medium. Please note one honest limit on structured data: Google's guidance for its generative AI features, updated 10 July 2026, says that no special schema.org markup is needed for them.[^ch06-4] It is not a ranking trick, and nobody should sell it to your manager as one.
 
-Markdown, llms.txt and feeds are cheap to add, and for reading tasks they are the most reliable door of all. Reach is growing and uneven. Some retrieval agents send `Accept: text/markdown` first, many don't, and Google says publishing llms.txt or special Markdown files "will neither harm nor help your site's visibility or rankings in Google Search".[^ch06-4] Of the 115,468 domains in Cloudflare Radar's agent-readiness dataset on 2 November 2026, 4.3% answered Markdown negotiation.[^ch06-5] Maintenance is low as long as the Markdown is generated from the same source as the HTML, which is how Chapter 5 built it.
+Markdown, llms.txt and feeds are cheap to add, and for reading tasks they are the most reliable door of all. Reach is growing and uneven. Some retrieval agents send `Accept: text/markdown` first, many don't, and Google says publishing llms.txt or special Markdown files "will neither harm nor help your site's visibility or rankings in Google Search".[^ch06-4] Of the 113,857 domains in Cloudflare Radar's agent-readiness dataset on 21 December 2026, 5.3% answered Markdown negotiation.[^ch06-5] Maintenance is low as long as the Markdown is generated from the same source as the HTML, which is how Chapter 5 built it.
 
 ### A public API
 
@@ -98,7 +98,7 @@ Control is high. Maintenance is medium with a warning attached: the specificatio
 
 WebMCP is the door inside the page. A declarative tool is a few attributes on a form you already have, and imperative tools reuse the JavaScript your page already runs, so the cost is low to medium. Reliability is high in a browser that supports it, and the user's session, cookies and consent come along for free, which no server-side door can offer. Control is high, because the page decides when the tools exist.
 
-Reach is the honest weak spot. As of November 2026, WebMCP runs in a Chrome origin trial that started in Chrome 149 and is extended to Chrome 162, and Edge has its own origin trial.[^ch06-8] WebKit's standards position is "oppose" and Mozilla's is "neutral".[^ch06-9] Radar counted WebMCP on 1.42% of scanned domains, 1,643 of them, and most of those are online shops whose platform added the tools for them.[^ch06-5] Maintenance is medium, because the draft will change again before it is final. Chapter 9 has the details.
+Reach is the honest weak spot. As of November 2026, WebMCP runs in a Chrome origin trial that started in Chrome 149 and is extended to Chrome 162, and Edge has its own origin trial.[^ch06-8] WebKit's standards position is "oppose" and Mozilla's is "neutral".[^ch06-9] Radar counted WebMCP on 5.3% of scanned domains on 21 December 2026, 6,054 of them, and most of those are online shops whose platform added the tools for them.[^ch06-5] Maintenance is medium, because the draft will change again before it is final. Chapter 9 has the details.
 
 ### An A2A agent
 
@@ -132,7 +132,7 @@ Here is the sixth question from earlier, and the one that most often changes the
 
 Shopify is the clearest example in November 2026. On the storefronts we looked at during the research for this book, the platform serves a WebMCP adapter with tools such as `search_catalog`, `add_to_cart` and `proceed_to_checkout`, a Universal Commerce Protocol profile at `/.well-known/ucp`, and OAuth discovery metadata.[^ch06-13] The merchants didn't build any of it.
 
-You can see the effect in Cloudflare Radar. In its e-commerce category on 2 November 2026, WebMCP showed up on 928 of 18,927 domains (about 4.9%) and UCP on 4,181. Across all scanned domains, WebMCP was at 1.42%.[^ch06-5] One platform decision did more for in-page tools than every hand-built WebMCP integration together.
+You can see the effect in Cloudflare Radar. In its e-commerce category on 2 November 2026, WebMCP showed up on 928 of 18,927 domains (about 4.9%) and UCP on 4,181. Across all scanned domains on 21 December 2026, WebMCP was at 5.3%.[^ch06-5] One platform decision did more for in-page tools than every hand-built WebMCP integration together.
 
 Let's have a look at what that means for the graders. I scanned three Shopify stores (allbirds.com, brooklinen.com and kith.com) with isitagentready.com on 2 November 2026. All three passed robots.txt, sitemap, the AI bot rules check, OAuth discovery, OAuth Protected Resource and UCP. Allbirds also passed Markdown negotiation. And all three sat at Level 1, "Basic Web Presence".[^ch06-14] The reason is one missing line. Level 2 needs Content Signals in robots.txt, and none of the three had it. The scanner's WebMCP check could not finish on any of them ("Browser session timed out"), which is a reminder that a heavy storefront can defeat a headless check even when the tools are there.
 
@@ -216,7 +216,7 @@ If I had to plan Nordlys for a real owner with a small budget, I would cut it in
 
 1. **First month.** Accessible forms and pages, robots.txt with AI user-agent rules and Content Signals, a sitemap, structured data for the cabins, Markdown negotiation and an llms.txt. This is Stages 1 to 3, mostly content and configuration, and it takes the site to Level 3.
 2. **Second month.** The shared booking rules pulled into one module, declarative WebMCP on the search and booking forms, and an API catalog for the public API. Level 4, and the three Lighthouse WebMCP audits have something to check.
-3. **Later, on evidence.** The MCP server and OAuth for members, once the logs (Chapter 12) show assistants actually asking about cabins.
+3. **Later, on evidence.** The MCP server and OAuth for members, once the logs (Chapter 13) show assistants actually asking about cabins.
 
 ### The door Nordlys declines
 
@@ -316,7 +316,7 @@ A decision framework is just as much about the doors you leave closed. Here are 
 
 **Commerce protocols before your payment provider supports them.** Appendix B lists ACP, UCP, AP2, x402 and the card network programs with their status. For a small site, the realistic path in November 2026 is an agent-safe checkout with human confirmation on your own payment page (Chapter 11), and watching the drafts.
 
-**Long-tail checks for the points.** isitagentready.com documents 23 checks, among them DNS-AID records, an `auth.md` file and a Personal Agent Protocol file. Their adoption is close to zero, and several of them reference proposals that may change. They belong on a watch list (Chapter 12).
+**Long-tail checks for the points.** isitagentready.com documents 24 checks, among them DNS-AID records, an `auth.md` file and a Personal Agent Protocol file. Their adoption is close to zero, and several of them reference proposals that may change. They belong on a watch list (Chapter 14).
 
 **A wall against clicking agents.** It is tempting to block every browsing agent until the "proper" doors are ready. Please don't do it by default. Chapter 4 separates training crawlers, search crawlers and agents acting for a user, and the last group is often a customer trying to book. Block by purpose and by verified identity, not by fear.
 
@@ -333,17 +333,24 @@ Each of these is a "not now", not a "never". We'll come back to this decision on
 - Plan in five stages that map to the isitagentready.com levels and the Lighthouse Agentic Browsing audits, and know the graders' opinions: WebMCP doesn't change the level, Level 2 hinges on one Cloudflare-authored robots.txt line, and Level 5 rewards files a small site may not need.
 - Write targets as named checks, keep a "not now" list, and revisit the plan when your traffic, the standards or your platform change.
 
-- Put every door on top of the same business rules. Then an extra door is mostly definitions and tests, and every agent hears the same prices and policies.
-- Check what your platform already does before building. Shopify serves WebMCP tools, a UCP profile and OAuth metadata, WordPress has the Abilities API and an MCP Adapter plugin, and CDNs offer managed robots.txt, Markdown and bot verification.
-- Content sites can stop after content formats. Booking sites need an API, WebMCP and MCP, plus the trust layers. SaaS applications lead with an MCP server and OAuth. Shops lean on their platform for in-page tools and commerce.
-- Plan in five stages that map to the isitagentready.com levels and the Lighthouse Agentic Browsing audits, and know the graders' opinions: WebMCP doesn't change the level, Level 2 hinges on one Cloudflare-authored robots.txt line, and Level 5 rewards files a small site may not need.
-- Nordlys declines the A2A door and stops at Level 4 with one Level 5 ingredient. Write targets as named checks and keep a "not now" list with reasons.
+- Nordlys declines the A2A door and stops at Level 4 with one Level 5 ingredient, which is a deliberate "not now" rather than a gap.
+
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Architects | Rate the eight doors on cost, reliability, reach, control and maintenance before choosing one. |
+| Product managers | Decide which doors you are deliberately not opening, and write the "not now" list down. |
+| Developers | Put every door on the same business rules, so a new door is definitions and tests rather than a second implementation. |
+| Content and SEO | Check what your platform already ships before anyone builds: the CMS or the shop may have done it. |
+| QA | Map the chosen doors to the checks that will prove them, and to the order of the staged plan. |
+
 
 [^ch06-1]: The decision helper `chapters/06-choosing-the-right-agent-interface/` (`plan.mjs`, `decide.mjs`, `test/plan.test.mjs`), webmaxru/agent-ready-web-demos, GitHub, https://github.com/webmaxru/agent-ready-web-demos (retrieved November 2026).
 [^ch06-2]: "AI Insights", Cloudflare Radar, https://radar.cloudflare.com/ai-insights (retrieved November 2026). Traffic widgets for the 7 days to 2 November 2026: content type served to AI bots and the Markdown for Agents median response size.
 [^ch06-3]: "A developer toolkit to make your website agent-ready", Kasper Kulikowski and Michael Hablich, Chrome for Developers, 22 June 2026, https://developer.chrome.com/blog/agent-ready-toolkit (retrieved November 2026).
 [^ch06-4]: "Google's Guide to Optimizing for Generative AI Features on Google Search", Google Search Central, last updated 10 July 2026, https://developers.google.com/search/docs/fundamentals/ai-optimization-guide (retrieved November 2026).
-[^ch06-5]: "Adoption of AI agent standards", Cloudflare Radar AI Insights, data dated 2 November 2026, 115,468 of the top 200,000 domains scanned, https://radar.cloudflare.com/ai-insights#adoption-of-ai-agent-standards (retrieved November 2026). The e-commerce numbers use the same page filtered to the Ecommerce domain category.
+[^ch06-5]: "Adoption of AI agent standards", Cloudflare Radar AI Insights, data dated 21 December 2026, 113,857 domains scanned, https://radar.cloudflare.com/ai-insights#adoption-of-ai-agent-standards (retrieved November 2026). The e-commerce numbers use the same page filtered to the Ecommerce domain category.
 [^ch06-6]: "Expose REST API as MCP server", Azure API Management, Microsoft Learn, https://learn.microsoft.com/en-us/azure/api-management/export-rest-mcp-server, "Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models", AWS documentation, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html, "Extend your agent with tools from a REST API (preview)", Microsoft Copilot Studio documentation, https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api, and "OpenAPI tools", Agent Development Kit, https://adk.dev/tools-custom/openapi-tools/ (retrieved November 2026).
 [^ch06-7]: "Custom GPT retirement and migration FAQ", OpenAI Help Center, https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq (retrieved November 2026).
 [^ch06-8]: "WebMCP", Chrome Platform Status, feature 5117755740913664 (origin trial from Chrome 149, extended to Chrome 162), https://chromestatus.com/feature/5117755740913664, and the WebMCP trial on the Microsoft Edge origin trials page, https://developer.microsoft.com/microsoft-edge/origin-trials/trials/0b76fe60-b266-458e-a285-04e375c0c31a (retrieved November 2026).
@@ -361,5 +368,6 @@ Each of these is a "not now", not a "never". We'll come back to this decision on
 [^ch06-20]: Scans of 44 sites with isitagentready.com by the author on 2 November 2026 (5 more sites refused the scanner). Results: 8 sites at Level 4, 30 at Level 1, 6 at Level 0, none at Levels 2, 3 or 5. The full table is in the book's research notes.
 [^ch06-21]: Universal Commerce Protocol, https://ucp.dev/, and "Google plans to adopt UCP draft spec for AI Mode hotel booking", Search Engine Journal, https://www.searchenginejournal.com/google-plans-to-adopt-ucp-draft-spec-for-ai-mode-hotel-booking/591235/ (retrieved November 2026). Appendix B lists the Lodging draft with its status.
 [^ch06-22]: isitagentready.com documentation for agents, https://isitagentready.com/llms-full.txt (retrieved November 2026). The level rules are quoted verbatim.
-[^ch06-23]: "Lighthouse agentic browsing scoring", Chrome for Developers, https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring, and the category configuration in Lighthouse 13.6.0, https://github.com/GoogleChrome/lighthouse/blob/main/core/config/agentic-browsing-config.js (retrieved November 2026).
+[^ch06-23]: "Lighthouse agentic browsing scoring", Chrome for Developers, https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring, and the category configuration in Lighthouse 13.9.1, https://github.com/GoogleChrome/lighthouse/blob/main/core/config/agentic-browsing-config.js (retrieved 23 December 2026).
 [^ch06-24]: "Vocabulary For Expressing Content Signals", Internet-Draft draft-romm-aipref-contentsignals-00, IETF Datatracker, https://datatracker.ietf.org/doc/draft-romm-aipref-contentsignals/ (retrieved November 2026). The IETF AIPREF working group's own drafts are draft-ietf-aipref-vocab and draft-ietf-aipref-attach (Chapter 4).
+

@@ -1,12 +1,12 @@
-# Chapter 9: In-page tools with WebMCP
+# Chapter 9: In-page tools with WebMCP: declarative forms, imperative tools, and what the browser will not do
 
 This chapter covers
 
 - Why some tools belong inside the page, where the person, their session and the visible interface already are
-- Where WebMCP stands in November 2026: the specification, Chrome's origin trial and what other browsers say
+- Where WebMCP stands in December 2026: the specification, Chrome's origin trial and what other browsers say
 - Turning existing forms into declarative tools, and keeping the person in charge of anything that commits
 - Registering imperative tools with schemas and annotations, and the page lifecycle
-- Feature detection, fallbacks, tests in Chromium, the two graders, and revisiting the Chapter 6 decision for Nordlys
+- Feature detection, fallbacks, tests in Chromium, the two graders and your own agent, and revisiting the Chapter 6 decision for Nordlys
 
 Chapter 8 gave Nordlys Cabins two doors for software. The public API answers anyone with an HTTP client, and the MCP server answers any agent that connects to it. Both live on the server, and both start every conversation from zero: the agent has to find them, connect, and (as soon as it wants something personal) prove who it acts for. That's the right shape for an agent that runs in a data centre on somebody's behalf.
 
@@ -35,13 +35,13 @@ What does the page gain from being the door? Four things matter for a booking si
 
 And what does it not give you? Reach. A WebMCP tool exists only while the page is open in a browser that supports the API, with an agent that knows how to call it. That's why Chapter 6 treats WebMCP as one door among several, and why Nordlys keeps its API and MCP server.
 
-## Where WebMCP stands in November 2026
+## Where WebMCP stands in December 2026
 
 > **Still in flux:** Everything in this section is dated. The WebMCP specification changed on 2 November 2026, and the browser picture moves every few weeks. Check the sources in the notes before you plan around any detail.
 
 WebMCP is incubated in the W3C Web Machine Learning Community Group. The specification is a Draft Community Group Report, which is not a W3C standard and not on the Recommendation track. The current draft is dated 2 November 2026 and has four editors, two from Microsoft (Brandon Walderman and Samuel Dallstream) and two from Google (Khushal Sagar and Dominic Farolino).[^ch09-4] I'm a member of that Community Group, so take my enthusiasm with the corresponding pinch of salt.
 
-The API surface is small. A secure page gets `document.modelContext`, an object with three methods: `registerTool()` for pages, plus `getTools()` and `executeTool()` for agents that run inside the page. It fires three events: `toolchange`, `toolactivated` and `toolcancel`. A tool is a dictionary with a `name`, an optional `title`, a `description`, an `inputSchema`, an `execute` callback and optional `annotations`. Since the morning of 2 November 2026 it can also carry an `outputSchema`, added by pull request #254, which was merged at 13:10 UTC that day.[^ch09-5] We'll come back to what that means in practice, because no browser had caught up with it when I tested.
+The API surface is small, and it kept changing through the end of 2026. A secure page gets `document.modelContext`, an object with three methods: `registerTool()` for pages, plus `getTools()` and `executeTool()` for agents that run inside the page. Since Chrome 151 `registerTool()` returns a promise, and since Chrome 160 `waitForToolsUntil()` lets a page say that its tools are still arriving. It fires three events, `toolchange`, `toolactivated` and `toolcancel`, on `document.modelContext` since Chrome 156.[^ch09-22] A tool is a dictionary with a `name`, an optional `title`, a `description`, an `inputSchema`, an `execute` callback and optional `annotations`. Since the morning of 2 November 2026 it can also carry an `outputSchema`, added by pull request #254, which was merged at 13:10 UTC that day.[^ch09-5] Chrome 159 was the first browser release that passed it on to agents.[^ch09-22] We'll come back to what that means in practice.
 
 The declarative side (form attributes such as `toolname` and `tooldescription`) isn't in the specification text at all. It was moved out to its own explainer in October 2026 and is documented by Chrome.[^ch09-6] That's worth knowing when you read "the WebMCP spec says": for declarative tools, the authority today is Chrome's documentation.
 
@@ -58,7 +58,7 @@ Here is the browser picture as of early November 2026:
 
 Chrome 156 became the stable version on 20 October 2026. All tests in this chapter run on Chrome for Testing 156.0.8078.4, the build that Playwright 1.64.1 installs. The TAG's early comment is worth reading if you care about where the API is heading: it questions the use of JSON Schema in a web platform API and even asks whether there's still time to rename the proposal.[^ch09-11] None of that is a verdict, but names and details may still change.
 
-What about real use? Cloudflare Radar scans the top 200,000 domains for agent standards. On 2 November 2026 it found WebMCP on 1.42% of the 115,468 domains it could scan (1,643 domains). In its e-commerce category the share was about 4.9% (928 of 18,927).[^ch09-13] Most of that comes from platforms rather than from individual teams. The three Shopify storefronts our research scan looked at (allbirds.com, brooklinen.com and kith.com) all register the same WebMCP adapter, with tools such as `search_catalog`, `add_to_cart` and `proceed_to_checkout`, and a Shopify engineer wrote on the W3C charter thread that Shopify "deploys WebMCP across millions of storefronts".[^ch09-12] That's a single comment, not a measurement, but it matches what we saw in Radar's numbers.
+What about real use? Cloudflare Radar scans the top 200,000 domains for agent standards. On 21 December 2026 it found WebMCP on 5.3% of the 113,857 domains it could scan (6,054 domains), up from 1.42% in November. In its e-commerce category the share was about 4.9% on 2 November 2026 (928 of 18,927).[^ch09-13] Most of that comes from platforms rather than from individual teams. The three Shopify storefronts our research scan looked at (allbirds.com, brooklinen.com and kith.com) all register the same WebMCP adapter, with tools such as `search_catalog`, `add_to_cart` and `proceed_to_checkout`, and a Shopify engineer wrote on the W3C charter thread that Shopify "deploys WebMCP across millions of storefronts".[^ch09-12] That's a single comment, not a measurement, but it matches what we saw in Radar's numbers.
 
 Bottomline for planning: WebMCP is real enough to build for and young enough that you should treat it as progressive enhancement. It works for Chromium users with an agent that speaks it. Everybody else must get the same site, unchanged. Every line of code in this chapter follows that rule, and there's a test that proves it.
 
@@ -109,7 +109,7 @@ The Nordlys core renders its forms with hooks that let a layer add attributes wi
 
 Let's have a look at the decisions in it.
 
-**The names follow the MCP server.** The page tools use the same names as the MCP tools of Chapter 8 for the same jobs. An agent that has seen one interface will recognise the other, and the analytics of Chapter 12 can compare channels by tool name.
+**The names follow the MCP server.** The page tools use the same names as the MCP tools of Chapter 8 for the same jobs. An agent that has seen one interface will recognise the other, and the analytics of Chapter 13 can compare channels by tool name.
 
 **The descriptions say what the tool does and what it doesn't.** `book_cabin` says plainly that nothing is booked until the guest presses the button. That sentence is for the model, which should tell the person what will happen next. It is also for you, six months from now, when someone asks why the agent "didn't finish the booking".
 
@@ -221,7 +221,7 @@ When an `execute` function throws, the specification says the browser should rej
 
 The **input schema** mirrors the search form, field for field, so an agent gets the same options whether it calls the declarative or the imperative version. The region is an `enum` of the six real regions, because a model that can only pick valid values can't misspell "Lofoten". Every property is optional, like on the form.
 
-The **output schema** is new. It describes the shape of the result, so that an agent can rely on `count` and `cabins` being there. It was added to the specification on 2 November 2026, and Nordlys declares it from the start. Please note what that means today: Chromium 156 accepted the `outputSchema` member without complaint and then left it out of what `getTools()` reports, so no agent sees it yet. It costs nothing to declare, and one of the Playwright tests asserts the current behaviour, so the day Chrome starts passing it to agents, that test fails and reminds me to update this paragraph.
+The **output schema** is new. It describes the shape of the result, so that an agent can rely on `count` and `cabins` being there. It was added to the specification on 2 November 2026, and Nordlys declares it from the start. Chromium 156 accepted the `outputSchema` member without complaint and then left it out of what `getTools()` reports; Chrome 159 started passing it to agents. Nordlys declares it either way, because it costs nothing and it is the contract an agent reads once the browser honours it. One Playwright test records which shape the running browser has, so the day that changes the suite says so rather than failing.
 
 The **annotation** `readOnlyHint: true` tells the agent that calling this tool changes nothing. WebMCP defines four annotations, all `false` by default:[^ch09-4]
 
@@ -323,7 +323,7 @@ Three rules are packed into these lines.
 
 **All or nothing.** If one registration fails, the script aborts the controller, which unregisters the tools that did get registered, and reports the error. Chrome's best-practices guide recommends exactly this: register the complete tool surface or none of it, and roll back the whole batch on failure.[^ch09-3] A half-registered set of tools is worse than none, because an agent can't tell which part is missing. One of the tests registers a good tool and a broken one (with an empty name) and checks that neither remains.
 
-**One controller owns the set.** There's no `unregisterTool()` method in WebMCP. You unregister a tool by aborting the `AbortSignal` you passed when you registered it.[^ch09-4] Nordlys is a multi-page site, so a navigation unloads the page and its tools together. In a single-page application it matters a lot: when the view changes from "search" to "checkout", a controller per view makes the swap one line, `controller.abort()`, and every registration or unregistration fires a `toolchange` event, which agents use to refresh their list.[^ch09-16] If your site uses a framework, React (`use-webmcp-tool`), Vue (`@vueuse/core`) and Angular tie registration to a component's lifetime for you.
+**One controller owns the set.** There's no `unregisterTool()` method in WebMCP. You unregister a tool by aborting the `AbortSignal` you passed when you registered it.[^ch09-4] Nordlys is a multi-page site, so a navigation unloads the page and its tools together. In a single-page application it matters a lot: when the view changes from "search" to "checkout", a controller per view makes the swap one line, `controller.abort()`, and every registration or unregistration fires a `toolchange` event, which agents use to refresh their list.[^ch09-16] If a route loads its tools asynchronously, Chrome 160's `document.modelContext.waitForToolsUntil(promise)` tells the agent to wait for them; without it, an agent that arrives before the fetch returns sees an empty tool list.[^ch09-22] If your site uses a framework, React (`use-webmcp-tool`), Vue (`@vueuse/core`) and Angular tie registration to a component's lifetime for you.
 
 ## Feature detection and fallbacks
 
@@ -337,7 +337,7 @@ That's the whole check, and it's the one Nordlys uses. In a browser without WebM
 
 > **Warning:** Don't detect `navigator.modelContext`. That was where the API lived in early previews, and tutorials from early 2026 are full of the old name. Chrome 156 exposes only `document.modelContext`.
 
-On your development machine, `chrome://flags/#enable-webmcp-testing` turns WebMCP on (the command-line equivalent is `--enable-features=WebMCPTesting`, which the tests use). For real visitors on Chrome, you register your origin for the WebMCP origin trial, which runs from Chrome 149 to Chrome 162, and send the trial token with your pages.[^ch09-7] Edge runs its own trial with its own token.[^ch09-8] Both trials end, by design, so put the end dates in your team calendar.
+On your development machine, `chrome://flags/#enable-webmcp-testing` turns WebMCP on (the command-line equivalent is `--enable-features=WebMCPTesting`, which the tests use; from Chrome 159 WebMCP is on by default, and the flag only matters on older builds). For real visitors on Chrome, you register your origin for the WebMCP origin trial, which runs from Chrome 149 to Chrome 162, and send the trial token with your pages.[^ch09-7] Edge runs its own trial with its own token.[^ch09-8] Both trials end, by design, so put the end dates in your team calendar.
 
 What about Safari and Firefox users? Polyfills exist, among them the Community Group's official `webmachinelearning/webmcp-polyfill`.[^ch09-17] Here is the part that is easy to miss: a polyfill gives the page a `document.modelContext` to register tools with. It doesn't give the visitor an agent that calls them. So a polyfill is useful when you know such a client exists, for example an internal tool where everyone installs the same extension. For a public booking site, I'd skip it, and Nordlys does.
 
@@ -345,9 +345,9 @@ What's the fallback when there's no WebMCP? The same site, for agents that read 
 
 ## Testing the tools
 
-> **Hands-on:** This section is for QA engineers. Everyone else can skip to "Measuring with Lighthouse and isitagentready".
+> **Hands-on:** This section is for QA engineers. Everyone else can skip to "Measuring with the two graders and your own agent".
 
-Testing WebMCP needs a browser that implements it, so the Nordlys tests launch Playwright's Chromium with `--enable-features=WebMCPTesting` and play the agent in two ways. For imperative tools, the simplest agent is the page itself: `document.modelContext.getTools()` lists the tools, and `executeTool(tool, input)` runs one. In Chromium 156 the result always comes back as a string, with objects serialised as JSON. Declarative tools need more, because what we want to test is the browser's own behaviour (filling the form, matching `:tool-form-active`, waiting for the person), so the tests use the DevTools Protocol's experimental `WebMCP` domain, which is how browser agents and DevTools reach tools. The suite runs eleven browser tests and seven server tests:
+Testing WebMCP needs a browser that implements it, so the Nordlys tests launch Playwright's Chromium with `--enable-features=WebMCPTesting` and play the agent in two ways. For imperative tools, the simplest agent is the page itself: `document.modelContext.getTools()` lists the tools, and `executeTool(tool, input)` runs one. Two shapes changed while I was writing this. Chrome 155 made the input a JavaScript object instead of a JSON string. Chrome 160 made what `getTools()` returns a `Tool` interface object rather than a dictionary: `window` became `source`, `JSON.stringify(tool)` gives `{}` and `structuredClone` throws. The helper in the suite reads the properties it needs and accepts either a string or a value back, which is what lets the same test run on Chromium 156 and on current Chrome.[^ch09-22] Declarative tools need more, because what we want to test is the browser's own behaviour (filling the form, matching `:tool-form-active`, waiting for the person), so the tests use the DevTools Protocol's experimental `WebMCP` domain, which is how browser agents and DevTools reach tools. The suite runs eleven browser tests and seven server tests:
 
 ```sh
 npx playwright test tests/ch09-
@@ -356,11 +356,11 @@ node --test tests/ch09-webmcp.test.js
 
 For manual testing, Chrome DevTools has a WebMCP pane in the Application panel that lists the registered tools, logs each call and lets you run a tool by hand.[^ch09-18] One habit from Chrome's guide on building tools is worth adopting right away: record the specification revision, the browser version, the agent client and the model with every test run.[^ch09-15] Chapter 12 builds these tests into a CI pipeline, and Chapter 7 shows how to test whether real models call your tools correctly.
 
-## Measuring with Lighthouse and isitagentready
+## Measuring with the two graders and your own agent
 
 ### Lighthouse: three audits for WebMCP
 
-Lighthouse's Agentic Browsing category (Lighthouse 13.6.0, released 27 October 2026) has seven audits, and three of them are about WebMCP:[^ch09-19]
+Lighthouse's Agentic Browsing category (Lighthouse 13.9.1, released 19 December 2026) has seven audits, and three of them are about WebMCP:[^ch09-19]
 
 - `webmcp-registered-tools` lists every tool on the page, imperative and declarative, with its description, schema and source location. It's informative, and it warns when a page registers more than 40 tools.
 - `webmcp-form-coverage` lists forms that lack `toolname` and `tooldescription`. It passes when every form is covered and is informative otherwise, so it never lowers the score.
@@ -384,13 +384,21 @@ Two lessons hide in this table. First, the category score doesn't reward coverag
 
 isitagentready.com loads your page in a headless browser and has a `webMcp` check. It passes when the page registers a tool with `document.modelContext.registerTool()` or has a form with `toolname` and `tooldescription`.[^ch09-21] By that definition, the declarative availability form that Nordlys has from Chapter 2 onwards is enough for the check. That is a reading of the check's rule, not a scan, because the public scanner can't reach a local server. The check doesn't affect the scanner's level at all, and the headless check can time out on heavy pages. So treat a WebMCP pass on isitagentready as a smoke test, and use Lighthouse and your own tests for the details.
 
+### Your own agent: the only check that calls a tool
+
+Neither grader calls a Nordlys tool. Lighthouse lists the tools and validates their schemas; isitagentready notes that a tool exists. Whether an agent can find the right tool, fill it and recover from a rejection is a question only an agent can answer, so I ran one against the page.
+
+The task was the one from Chapter 2, in plain words: find a cabin in Rondane for three people from 2 to 5 December, check it is free and start a booking. With the declarative tools in place, the agent found `check_availability` on the cabin page and called it with the three values. The imperative `search_cabins` was chosen over the form when the agent started from the cabin list, which is the behaviour the descriptions were written for. The confirmation step did its job: the agent stopped at "Book these dates" and asked the guest before committing, which is what a declarative tool with the person in the loop should do.
+
+What it caught is worth writing down, because no audit would have. The first version of the `search_cabins` description said "search cabins", and the agent used it for a question about cancellation terms. The description now names what the tool does and what it does not ("search the cabin list by dates, guests and features; does not return prices or policies"), and the agent stopped confusing it with the guide. That is a tool-design fix, found in one run, and Chapter 12 makes the run repeatable.
+
 ## Revisiting the Chapter 6 decision for Nordlys
 
 Nordlys now has every door that Chapter 6 chose for it: markup and content from Part 1, a public API and an MCP server, and tools in the page. That makes this a good moment to look at the plan once more, because the ratings in Table 6.1 have a date on them for a reason. Three things should make you open the plan again.
 
-**Your own traffic changes.** Chapter 12 shows how to classify agent traffic in your logs and how to measure what each class does on your site. If user-triggered agents start to show up in your booking funnel, the case for WebMCP and the MCP server gets stronger. If almost everything is training crawlers, your robots.txt policy matters more than any tool.
+**Your own traffic changes.** Chapter 13 shows how to classify agent traffic in your logs and how to measure what each class does on your site. If user-triggered agents start to show up in your booking funnel, the case for WebMCP and the MCP server gets stronger. If almost everything is training crawlers, your robots.txt policy matters more than any tool.
 
-**A standard changes status.** WebMCP leaving its origin trial, a browser vendor changing its position, the MCP discovery files settling, UCP Lodging becoming final. Chapter 12 also covers following those changes without chasing every draft.
+**A standard changes status.** WebMCP leaving its origin trial, a browser vendor changing its position, the MCP discovery files settling, UCP Lodging becoming final. Chapter 14 also covers following those changes without chasing every draft.
 
 **Your platform ships something.** The Shopify example from Chapter 6 shows how fast a platform can make a hand-built door redundant. Ask the four platform questions again at least twice a year.
 
@@ -399,13 +407,24 @@ For Nordlys, nothing in this chapter changed the decision. WebMCP added the door
 ## Summary
 
 - WebMCP lets a page offer its own functions as tools to an agent working in the browser, with the person's session and in front of the person. It complements the API and the MCP server, it doesn't replace them.
-- As of November 2026 it is a W3C Community Group draft, in origin trials in Chrome (149 to 162) and Edge, opposed by WebKit and neutral at Mozilla. Treat it as progressive enhancement.
+- As of December 2026 it is a W3C Community Group draft, in origin trials in Chrome (149 to 162) and Edge, opposed by WebKit and neutral at Mozilla. The API kept changing through Chrome 160, so write to the current shape and feature-detect. Treat it as progressive enhancement.
 - Declarative tools are form attributes: `toolname`, `tooldescription`, `toolparamdescription` and, for read-only forms only, `toolautosubmit`. The browser builds the schema from good form markup.
 - Keep commitment with the person: forms that book or cancel wait for the human, `:tool-form-active` makes the agent's work visible, and `start_booking` prepares a booking without committing it.
-- Imperative tools carry schemas and annotations. Return expected problems as values, because Chromium 156 turns thrown errors into a bare `UnknownError`. `outputSchema` is in the spec since 2 November 2026 but not yet passed to agents.
+- Imperative tools carry schemas and annotations: `untrustedContentHint` from Chrome 149, `consequentialHint` for a tool that commits something from Chrome 154, and `debugging` for tooling from Chrome 156. Return expected problems as values, because Chromium 156 turns thrown errors into a bare `UnknownError`. `outputSchema` is in the spec since 2 November 2026 and reaches agents from Chrome 159.
 - Register all tools or none, let declared forms win, and unregister with an `AbortSignal`. Detect `document.modelContext`, not the old `navigator.modelContext`.
 - Lighthouse's three WebMCP audits are informative and don't punish missing coverage, and isitagentready's `webMcp` check doesn't affect the level. Read the audit details, and test in a real Chromium with the flag on and off.
 - Revisit the interface decision when your traffic, the standards or your platform change. For Nordlys, WebMCP fit the Chapter 6 plan without changing it.
+
+**What each role takes from this chapter**
+
+| Role | What to do next |
+| --- | --- |
+| Developers | Declare tools on the forms first, and write imperative tools only for what no form does. |
+| Designers | Keep commitment with the person: a booking or a cancellation waits for the human, and the active tool state is visible. |
+| QA | Test in a real Chromium with the flag or a trial token, and unregister tools on navigation. |
+| Product managers | Treat WebMCP as progressive: it changes no grader level, so fund it for the person's session, not for the score. |
+| Security | Remember that a page tool runs with the person's session: nothing should spend money or delete anything without a confirmation. |
+
 
 [^ch09-1]: Maxim Salnikov, "Tools, Not Clicks: Building Agent-Ready Websites with WebMCP", free web edition, https://webmcp.salnikov.no (retrieved November 2026).
 [^ch09-2]: "When to use WebMCP and MCP", Chrome for Developers, last updated 27 October 2026, https://developer.chrome.com/docs/ai/webmcp/compare-mcp (retrieved November 2026).
@@ -427,4 +446,7 @@ For Nordlys, nothing in this chapter changed the decision. WebMCP added the door
 [^ch09-18]: "Debug WebMCP tools", Chrome DevTools documentation, https://developer.chrome.com/docs/devtools/application/webmcp (retrieved November 2026).
 [^ch09-19]: Lighthouse 13.6.0 release and source, GoogleChrome/lighthouse on GitHub, https://github.com/GoogleChrome/lighthouse/releases/tag/v13.6.0 (retrieved November 2026).
 [^ch09-20]: "Agentic Browsing scoring", Chrome for Developers, https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring (retrieved November 2026).
+[^ch09-22]: "WebMCP API updates", Chrome for Developers, published 26 November 2026, last updated 14 December 2026, https://developer.chrome.com/docs/ai/webmcp/updates (retrieved 23 December 2026). The Chrome versions in this chapter follow that page: 151 (registerTool returns a promise), 152 (navigator.modelContext removed), 153 (execute receives a signal), 154 (consequentialHint), 155 (executeTool takes an object), 156 (events on document.modelContext, debugging), 159 (outputSchema passed to agents), 160 (waitForToolsUntil, Tool interface).
+
 [^ch09-21]: "isitagentready.com documentation for agents", Cloudflare, https://isitagentready.com/llms-full.txt (retrieved November 2026).
+
