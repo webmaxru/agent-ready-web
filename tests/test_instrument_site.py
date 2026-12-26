@@ -1,4 +1,6 @@
 """The deploy-time analytics beacon (tools/instrument_site.py)."""
+import contextlib
+import io
 import json
 import pathlib
 import sys
@@ -37,7 +39,9 @@ class InstrumentSite(unittest.TestCase):
     def test_no_beacon_when_the_csp_would_block_it(self):
         d = self.site(CSP_OLD)
         before = (d / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(ins.main([str(d)]), 0)  # a deploy of an older release still goes through
+        # the script warns with a GitHub annotation; keep it out of CI's annotation list
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(ins.main([str(d)]), 0)  # a deploy of an older release still goes through
         self.assertEqual((d / "index.html").read_text(encoding="utf-8"), before)
         self.assertFalse((d / "index.html").read_text(encoding="utf-8").count(ins.MARK))
 
