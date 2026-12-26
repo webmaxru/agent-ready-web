@@ -22,4 +22,3 @@ appendix-b-reference.md
 appendix-c-pay-per-crawl-and-licensing.md
 appendix-d-glossary-and-resources.md
 about-the-author.md
-

@@ -91,4 +91,3 @@ Back end and full stack:
 ## Using the checklists
 
 Give every item an owner's name and a date, not just a role. Then re-run the graders after each batch and write down which checks moved. When a check doesn't move, the platform or the CDN usually overrides what you changed, which is what the CI checks of Chapter 12 catch.
-

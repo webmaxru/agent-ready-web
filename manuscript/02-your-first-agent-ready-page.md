@@ -169,11 +169,11 @@ The second grader looks at the page from inside a real browser. Lighthouse has s
 ```sh
 npx lighthouse@13.6.0 http://127.0.0.1:3000/cabins/fjellro \
   --only-categories=agentic-browsing \
-  --chrome-flags="--headless=new --enable-features=WebMCPTesting" \
+  --chrome-flags="--headless=new --enable-features=WebMCP" \
   --output=json --output-path=./baseline.json
 ```
 
-Please note: the category needs Chrome 150 or later. The WebMCP audits only see tools when the browser has WebMCP switched on: from Chrome 159 that is the default, and on older Chromes it needs the origin trial on your own origin or the `WebMCPTesting` feature flag shown here, which still works.[^ch02-2]
+Please note: the category needs Chrome 150 or later. The WebMCP audits only see tools when the browser has WebMCP switched on: from Chrome 159 that is the default, and on older Chromes it needs the origin trial on your own origin or the `WebMCP` feature flag shown here (`WebMCPTesting` on builds older than Chrome 159), which still works.[^ch02-2]
 
 Here is what Lighthouse 13.6.0 said about the baseline page:
 
@@ -355,7 +355,7 @@ When teams fix a page like this one under time pressure, I see the same shortcut
 node chapters/02-your-first-agent-ready-page/booking-walk.mjs http://127.0.0.1:3000
 node chapters/02-your-first-agent-ready-page/agent-ready-check.mjs http://127.0.0.1:3000/cabins/fjellro
 npx lighthouse@13.6.0 http://127.0.0.1:3000/cabins/fjellro --only-categories=agentic-browsing \
-  --chrome-flags="--headless=new --enable-features=WebMCPTesting" --output=json --output-path=./clean.json
+  --chrome-flags="--headless=new --enable-features=WebMCP" --output=json --output-path=./clean.json
 ```
 
 The walk now goes all the way through:
@@ -518,7 +518,7 @@ The form now starts like this in the HTML the server sends (again reformatted):
 
 Why only this form, and not the booking form on the next page? Because checking availability only reads data, so letting the agent submit it on its own (`toolautosubmit`) is safe. Booking a cabin creates a reservation and, in a real business, a charge. That form should stay something the person confirms, and Chapters 9 and 11 show how to declare consequential tools with confirmation built in. In simple words: start with tools that read, and add tools that write when you have thought about consent.
 
-To see the tool, open the page in a Chrome that runs with the testing flag (`--enable-features=WebMCPTesting` on the command line, or "WebMCP for testing" in `chrome://flags`) and ask the page for its tools in the DevTools console. The Model Context Tool Inspector extension shows the same list in a panel, if you prefer clicking.[^ch02-11]
+To see the tool, open the page in a Chrome that runs with the testing flag (`--enable-features=WebMCP` on the command line, or "WebMCP for testing" in `chrome://flags`; older builds call the same feature `WebMCPTesting`) and ask the page for its tools in the DevTools console. The Model Context Tool Inspector extension shows the same list in a panel, if you prefer clicking.[^ch02-11]
 
 ```js
 await document.modelContext.getTools()
@@ -653,4 +653,3 @@ The agent walk deserves a special word. A scripted walk like ours is not a real 
 [^ch02-10]: Chrome for Developers, "Declarative API", last updated 25 September 2026, https://developer.chrome.com/docs/ai/webmcp/declarative-api, and "WebMCP declarative API" explainer, https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md (both retrieved 2 November 2026).
 [^ch02-11]: François Beaufort, "Model Context Tool Inspector", https://github.com/beaufortfrancois/model-context-tool-inspector (retrieved 2 November 2026).
 [^ch02-12]: Chrome Platform Status, "WebMCP", https://chromestatus.com/feature/5117755740913664 (retrieved 2 November 2026). The origin trial runs from Chrome 149 to Chrome 162.
-

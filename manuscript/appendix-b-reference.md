@@ -146,7 +146,7 @@ With every layer switched on, Nordlys serves most of the rows above. It delibera
 > **Hands-on:** `node chapters/appendix-b-reference/check-reference.mjs http://127.0.0.1:3000` in the demos repository requests every path and header from these tables and prints which ones a site serves. A "yes" means the file exists, not that its content is right.
 
 [^appB-1]: IANA, "Well-Known URIs" registry, last updated 26 October 2026, https://www.iana.org/assignments/well-known-uris/well-known-uris.xhtml (retrieved November 2026). Registration states and dates in Table B.2 come from this registry.
-[^appB-2]: Web Machine Learning Community Group, "WebMCP", Draft Community Group Report, 2 November 2026, https://webmachinelearning.github.io/webmcp/ (retrieved 2 November 2026).
+[^appB-2]: Web Machine Learning Community Group, "WebMCP", Draft Community Group Report, 24 December 2026, https://webmachinelearning.github.io/webmcp/ (retrieved 26 December 2026; the 2 November 2026 revision is the one Chrome implements, see Chapter 9).
 [^appB-3]: draft-ietf-webbotauth-httpsig-protocol-01, "Status of This Memo", https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt (retrieved November 2026).
 [^appB-4]: Chrome Platform Status, https://chromestatus.com/feature/5117755740913664, WebKit standards positions issue 670, https://github.com/WebKit/standards-positions/issues/670, and Mozilla standards positions issue 1412, https://github.com/mozilla/standards-positions/issues/1412 (retrieved November 2026).
 [^appB-5]: M. Nottingham, "Well-Known Uniform Resource Identifiers (URIs)", RFC 8615, https://www.rfc-editor.org/rfc/rfc8615.html (retrieved November 2026).
@@ -157,4 +157,3 @@ With every layer switched on, Nordlys serves most of the rows above. It delibera
 [^appB-10]: Chrome for Developers, "Agentic browsing scoring", https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring, and the Lighthouse v13.6.0 release notes and source, https://github.com/GoogleChrome/lighthouse/releases/tag/v13.6.0 (both retrieved November 2026).
 [^appB-11]: “AI Insights: Adoption of AI agent standards”, Cloudflare Radar, https://radar.cloudflare.com/ai-insights#adoption-of-ai-agent-standards, data dated 2 November 2026, including the Ecommerce and Travel domain categories (retrieved November 2026).
 [^appB-12]: Measured with the demos repository's `chapters/appendix-b-reference/check-reference.mjs` against Nordlys Cabins with all layers switched on, 2 November 2026.
-

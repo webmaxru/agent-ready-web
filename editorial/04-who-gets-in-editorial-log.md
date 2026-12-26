@@ -23,3 +23,8 @@
 - Figures replaced with the readings taken on 23 December 2026. Validation row 89 records the claim, the sources and the date.
 - Prose adjusted only where a number moved enough to change how the sentence reads; where the direction of the argument changed, the sentence now says what the new reading shows rather than keeping the old number.
 - References to the offline web edition were left untouched, by the author's decision of 23 December 2026.
+
+## v3.0.2 source re-check (2026-12-26)
+
+- The trailing blank line the V3 update added to this file is removed. Whitespace only; no text changed.
+- Sources re-checked: 53 URLs fetched; three exceptions, none a lost source (a malformed citation in a note, a private repository, a Radar anchor). Web Bot Auth still at its 20 December commit, Lighthouse still 13.9.1.

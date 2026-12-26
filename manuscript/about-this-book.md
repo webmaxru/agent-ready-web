@@ -121,7 +121,7 @@ The book was written and tested in November 2026. These are the main versions:
 | Chrome for Testing (Lighthouse and browser probes) | 156 |
 | Lighthouse (Agentic Browsing category) | 13.9.1 |
 | Model Context Protocol | revision 2026-07-28 |
-| WebMCP | Draft Community Group Report of 2 November 2026, Chrome origin trial 149 to 162 |
+| WebMCP | Draft Community Group Report of 24 December 2026 (the 2 November 2026 revision is what Chrome implements), Chrome origin trial 149 to 162 |
 | schema.org | 30.1 |
 | Web Bot Auth | `draft-ietf-webbotauth-httpsig-protocol-01` |
 
@@ -133,4 +133,3 @@ Agent-readiness moves fast, and some details in this book will be out of date by
 
 [^atb-1]: Agent-ready web demos, https://github.com/webmaxru/agent-ready-web-demos (state of 2 November 2026).
 [^atb-2]: The web edition of this book, https://agent-ready-web.salnikov.no, and Maxim Salnikov on LinkedIn, https://www.linkedin.com/in/webmax/.
-

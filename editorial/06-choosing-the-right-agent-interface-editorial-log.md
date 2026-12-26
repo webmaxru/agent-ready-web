@@ -23,3 +23,8 @@
 - Figures replaced with the readings taken on 23 December 2026. Validation row 42 records the claim, the sources and the date.
 - Prose adjusted only where a number moved enough to change how the sentence reads; where the direction of the argument changed, the sentence now says what the new reading shows rather than keeping the old number.
 - References to the offline web edition were left untouched, by the author's decision of 23 December 2026.
+
+## v3.0.2 source re-check (2026-12-26)
+
+- The trailing blank line the V3 update added to this file is removed. Whitespace only; no text changed.
+- Sources re-checked: 36 URLs fetched; two exceptions (a POST-only endpoint, a Radar anchor). A2A still v1.0.1, UCP still 2026-08-25, schema.org still v30.1; MCP gained a commit on 26 December with no change to the dated revision.

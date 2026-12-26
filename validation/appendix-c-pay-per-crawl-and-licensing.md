@@ -35,4 +35,3 @@ v2.0.0 draft, lead task 257dd4d0, 2026-11-04. Text moved from v1 Chapter 15 ("Pa
 | 29 | TDMRep: W3C CG report 2024, /.well-known/tdmrep.json, header or meta, tdm-reservation 1, tdm-policy | VERIFIED | https://w3c-cg.github.io/tdm-reservation-protocol/spec/ | 2026-11-02 | R2 §5 #30-31 | v1 ch4 #42 |
 | 30 | Teaching endpoint x402-demo.js answers with an x402 V2 PAYMENT-REQUIRED challenge on test-network values | VERIFIED | demos nordlys-cabins/layers/12-commerce/x402-demo.js | 2026-11-02 | v1 ch12 Listing 12.5 and its output; the listing itself is not reprinted in v2 | v1 ch12 |
 | 31 | v3.0.0 re-check, 2026-12-23: Cloudflare's pay per crawl announcement is reachable and still describes the 402-based scheme this appendix explains. The chapter's claims keep their November 2026 dates; nothing in this change re-measured the book's data. | VERIFIED | https://blog.cloudflare.com/introducing-pay-per-crawl/ | 2026-12-23 | added for the v3.0.0 restructure | - |
-
