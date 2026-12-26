@@ -160,4 +160,5 @@ jobs:
             echo "- \`/\` -> $code, missing page -> $missing (expected 200 and 404)"
             echo "- Agent files:$agents (expected 200 each)"
             echo "- Home page Link header: \`${link:-none}\`"
+            echo "- Analytics beacon on /: $(curl -s --max-time 20 "$SITE/" | grep -c 'static.cloudflareinsights.com' || true) (expected 1)"
           } >> "$GITHUB_STEP_SUMMARY"
