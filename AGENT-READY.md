@@ -97,8 +97,8 @@ python3 tools/build.py site
 python3 infra/check_site.py dist/site            # CSP, Static Web Apps limits, JSON-LD, agent files
 python3 tools/serve.py                           # http://localhost:8080 with the hosting headers
 curl -sI http://localhost:8080/ | grep -i '^link:'
-npx lighthouse@13.6.0 http://localhost:8080/ --only-categories=agentic-browsing \
-  --chrome-flags="--headless=new --enable-features=WebMCPTesting" --output=json --output-path=lh.json
+npx lighthouse@13.9.1 http://localhost:8080/ --only-categories=agentic-browsing \
+  --chrome-flags="--headless=new --enable-features=WebMCP" --output=json --output-path=lh.json
 python3 tools/agentic_report.py lh.json
 ```
 

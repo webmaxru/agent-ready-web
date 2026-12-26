@@ -117,6 +117,9 @@ jobs:
           fi
           echo "dist/site: $(find dist/site -type f | wc -l) files, $(du -sh dist/site | cut -f1)"
 
+      - name: Add the analytics beacon to the copy that goes live
+        run: python3 ../trusted/tools/instrument_site.py dist/site
+
       - name: Pre-upload check (Free plan limits, CSP vs. the pages)
         run: python3 ../trusted/infra/check_site.py dist/site
 
@@ -157,4 +160,5 @@ jobs:
             echo "- \`/\` -> $code, missing page -> $missing (expected 200 and 404)"
             echo "- Agent files:$agents (expected 200 each)"
             echo "- Home page Link header: \`${link:-none}\`"
+            echo "- Analytics beacon on /: $(curl -s --max-time 20 "$SITE/" | grep -c 'static.cloudflareinsights.com' || true) (expected 1)"
           } >> "$GITHUB_STEP_SUMMARY"

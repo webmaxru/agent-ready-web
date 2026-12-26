@@ -130,8 +130,8 @@ jobs:
           page="$(python3 -c 'import json; e = [x for x in json.load(open("dist/site/toc.json"))["entries"] if x["kind"] in ("chapter", "appendix")]; print(e[0]["url"] if e else "about.html")')"
           for url in "" "$page"; do
             name="lh-${url:-index}"
-            CHROME_PATH="$chrome" npx --yes lighthouse@13.6.0 "http://localhost:8080/$url" --only-categories=agentic-browsing \
-              --output=json --output-path="$name.json" --quiet --chrome-flags="--headless=new --no-sandbox --enable-features=WebMCPTesting"
+            CHROME_PATH="$chrome" npx --yes lighthouse@13.9.1 "http://localhost:8080/$url" --only-categories=agentic-browsing \
+              --output=json --output-path="$name.json" --quiet --chrome-flags="--headless=new --no-sandbox --enable-features=WebMCP"
             python3 tools/agentic_report.py "$name.json" --min-tools 3 | tee -a "$GITHUB_STEP_SUMMARY"
           done
           kill %1 || true
