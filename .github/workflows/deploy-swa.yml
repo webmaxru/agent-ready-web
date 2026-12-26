@@ -117,6 +117,9 @@ jobs:
           fi
           echo "dist/site: $(find dist/site -type f | wc -l) files, $(du -sh dist/site | cut -f1)"
 
+      - name: Add the analytics beacon to the copy that goes live
+        run: python3 ../trusted/tools/instrument_site.py dist/site
+
       - name: Pre-upload check (Free plan limits, CSP vs. the pages)
         run: python3 ../trusted/infra/check_site.py dist/site
 
