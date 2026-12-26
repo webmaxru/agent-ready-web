@@ -10,3 +10,8 @@
 - Chapter references in the checklists follow the 14-chapter numbering: the standards watch list and the versioning record point at Chapter 14, and AI referrals and agent outcomes at Chapter 13. The CI item now names Chapters 12 and 13.
 - The appendix introduction now says that every chapter ends with the same checklist in short form for the roles it touches, and that this appendix collects them by role.
 - One row added to the validation table for the 23 December 2026 re-check of the isitagentready documentation, which still lists the 23 checks and the level ladder the checklist quotes.
+
+## v3.0.2 source re-check (2026-12-26)
+
+- The trailing blank line the V3 update added to this file is removed. Whitespace only; no text changed.
+- Sources re-checked: 7 URLs fetched and every one answered. Lighthouse still 13.9.1, schema.org still v30.1.

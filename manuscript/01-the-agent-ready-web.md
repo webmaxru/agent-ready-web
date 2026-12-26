@@ -354,4 +354,3 @@ The book is vendor-agnostic, written from the site owner's point of view, and ho
 [^ch01-19]: isitagentready.com documentation for agents, https://isitagentready.com/llms-full.txt (retrieved November 2026). The level rules are quoted verbatim.
 [^ch01-20]: "Lighthouse agentic browsing scoring", Chrome for Developers, https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring, and the category configuration in Lighthouse 13.9.1, https://github.com/GoogleChrome/lighthouse/blob/main/core/config/agentic-browsing-config.js (retrieved 23 December 2026).
 [^ch01-21]: "Vocabulary For Expressing Content Signals", Internet-Draft draft-romm-aipref-contentsignals-00, IETF Datatracker, https://datatracker.ietf.org/doc/draft-romm-aipref-contentsignals/ (retrieved November 2026). The IETF AIPREF working group's own drafts are draft-ietf-aipref-vocab and draft-ietf-aipref-attach (Chapter 4).
-

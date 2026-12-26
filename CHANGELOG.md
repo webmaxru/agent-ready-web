@@ -4,6 +4,25 @@ All notable changes to *Agent-Ready Websites in Action* are recorded here. The f
 
 Each version is a Git tag `vX.Y.Z`. Its GitHub Release carries the PDF, the print PDF, the EPUB and the HTML edition built from that tag. The web edition shows this file as its release history and as the Atom feed `releases.xml`.
 
+## [3.0.2] - 2026-12-26
+
+Housekeeping with a source re-check, and the WebMCP revision the author asked for before this edition ships. No sentence of the argument changed, and every figure keeps the date it already carries.
+
+### Changed
+
+- The trailing blank line the V3 update left at the end of twenty-three files is gone. Whitespace only: no text in the manuscript changed.
+- Every source cited in the thirteen chapter and appendix tables that back the manuscript was fetched again on 26 December 2026, 340 distinct URLs in all. All but thirteen answered a plain fetch, and each of the thirteen is explained in the row that cites it. The sixteen upstream sources the book tracks were checked to their current release or commit. Each chapter table gained one row recording what the check found, and each editorial log says the same.
+- `checked_as_of` in `tools/book.json` is now 26 December 2026. The book's measurements keep their own dates: nothing was re-measured.
+- Chapters 2 and 9 carry the WebMCP change of 24 December 2026. Chapter 9 says the draft renamed the API, sets out what the current text defines (`window.toolManager`, `ToolManager`, `waitForToolsUntil`, `ToolSource`, `execute()`), and states that Chrome still ships `document.modelContext` through Chrome 160, which is what the chapter's code and the demo run on; its warning, summary and footnote make the same distinction. Both chapters name the feature flag `WebMCP`, with `WebMCPTesting` kept as the older name, and the reference table in *About this book* and Appendix B's footnote give both draft revisions. No code sample changed and no measurement was touched.
+
+### Recorded, not yet changed
+
+- The MCP, WebMCP and x402 repositories each gained a commit after the ones the book cites (26, 24 and 23 December 2026). No dated specification revision changed, so no claim in the book is affected.
+
+### Unchanged
+
+- Every figure, table and demo measurement keeps its original date and reading.
+
 ## [3.0.1] - 2026-12-23
 
 A data refresh of every figure the book traces to a live source, measured on 23 December 2026 instead of carried from 2 November. No structural change: the chapter set, the arguments and the examples stay.
@@ -57,4 +76,3 @@ The book now follows the V3 proposal that went to Manning: 14 chapters instead o
 ## [1.0.0] - 2026-11-02
 
 An earlier manuscript under the working title *The Agent-Ready Web*, kept at tag `v1.0.0`.
-

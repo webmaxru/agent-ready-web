@@ -600,4 +600,3 @@ Discovery files fail quietly: a stale card or a skill with last year's cancellat
 [^ch08-46]: "Agent2Agent (A2A) Protocol Specification," version 1.0, A2A Project, https://a2a-protocol.org/latest/specification/ (retrieved November 2026).
 [^ch08-47]: "DNS for AI Discovery," draft-mozleywilliams-dnsop-dnsaid-02, IETF Datatracker, https://datatracker.ietf.org/doc/draft-mozleywilliams-dnsop-dnsaid/ (retrieved November 2026).
 [^ch08-48]: "auth.md: An open protocol that lets agents register for services on behalf of users," WorkOS on GitHub, https://github.com/workos/auth.md (retrieved November 2026).
-

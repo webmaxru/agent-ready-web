@@ -529,4 +529,3 @@ Here is the honest scorecard for this chapter. Neither of the book's two graders
 [^ch10-21]: "Tool Annotations as Risk Vocabulary: What Hints Can and Can't Do," Model Context Protocol blog, 16 March 2026, https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/ (retrieved November 2026).
 [^ch10-22]: "MCP Security Notification: Tool Poisoning Attacks," Invariant Labs, https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks (retrieved November 2026).
 [^ch10-23]: "Streamable HTTP," Model Context Protocol specification 2026-07-28, https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http (retrieved November 2026).
-

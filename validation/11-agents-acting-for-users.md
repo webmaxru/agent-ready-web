@@ -155,3 +155,4 @@ v2.0.0 draft, lead task 257dd4d0, 2026-11-04. Rows carried unchanged from the v1
 - Listing 11.3 (v1 Listing 17.6)
 
 | 141 | Data refresh, 2026-12-23: Radar commerce counts on 21 December 2026 of 113,857 domains: UCP 5,599 (4.9%), ACP 21, MPP 21, x402 15, AP2 8. | VERIFIED | https://radar.cloudflare.com/ai-insights | 2026-12-23 | data refresh for v3.0.1, measured by the book's agent | - |
+| 142 | Cited sources re-checked for v3.0.2 | VERIFIED | https://modelcontextprotocol.io; https://ucp.dev; https://x402.org; https://github.com/webmachinelearning/webmcp | 2026-12-26 | All 89 URLs fetched 2026-12-26. Five exceptions, all explained: the Radar page and its ecommerce filter refuse a bot fetch; gymshark.com/.well-known/ucp answers 404, which row 133 already records as the fourth storefront tried; the rfc-editor.org/rfc/ path is shorthand for a list of RFCs, not a link to one. | new in v3.0.2 |

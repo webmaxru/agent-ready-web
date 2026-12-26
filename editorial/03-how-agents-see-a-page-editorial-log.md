@@ -14,3 +14,8 @@
 - Cross-references follow the 14-chapter structure: what was Chapter 12 is now Chapter 12 (testing), Chapter 13 (measuring) and Chapter 14 (the standards, the roadmap and the case study).
 - Added the closing checklist of what each role takes from the chapter; Appendix A collects the same lists by role.
 - One row added to the validation table recording the 23 December 2026 re-check of the upstream this chapter depends on; no claim was re-measured.
+
+## v3.0.2 source re-check (2026-12-26)
+
+- The trailing blank line the V3 update added to this file is removed. Whitespace only; no text changed.
+- Sources re-checked: 23 URLs fetched and every one answered. Lighthouse still 13.9.1, Playwright MCP still v0.0.88.

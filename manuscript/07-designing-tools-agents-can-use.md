@@ -472,4 +472,3 @@ Bottomline: a description asks, the handler decides. In the eval, the descriptio
 [^ch07-14]: "Agents Rule of Two: A Practical Approach to AI Agent Security," Oso, https://www.osohq.com/learn/agents-rule-of-two-a-practical-approach-to-ai-agent-security (retrieved November 2026). Meta's original post at ai.meta.com refused our fetch.
 [^ch07-15]: "LLM Prompt Injection Prevention Cheat Sheet," OWASP Cheat Sheet Series, https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html (retrieved November 2026).
 [^ch07-16]: "Security Best Practices," Model Context Protocol documentation for version 2026-07-28, https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices (retrieved November 2026).
-

@@ -60,7 +60,12 @@ The specifications and documentation behind each layer (HTML and ARIA, schema.or
 
 None. A claim that could not be checked against a primary source was removed from the book.
 
+## v3.0.2 source re-check (2026-12-26)
+
+No figure was re-measured for this edition, so every number in the book keeps the date it already carries. What was checked again is where the numbers and the claims come from. Every source cited in the thirteen chapter and appendix tables that back the manuscript was fetched on 26 December 2026, 340 distinct URLs in all: all but thirteen answered a plain fetch, and each of the thirteen is explained in the row that cites it (POST-only endpoints, analytics pages that refuse a bot fetch, the private editorial repository, and gymshark.com's `/.well-known/ucp`, which row 133 of Chapter 11 already records as a 404). The sixteen upstream sources the book tracks were checked to their current release or commit with `tools/check_upstream.py`. Every chapter table gained one row recording what that check found.
+
+One finding changes what the book says and is recorded rather than acted on: the WebMCP Draft Community Group Report was republished on 24 December 2026 with the API renamed to `window.toolManager` and a `ToolManager` interface, and the `document.modelContext`, `getTools()` and declarative `toolname` surface the book describes is no longer in it. Chapters 2 and 9 still describe the 2 November draft and Chrome's implementation, and their new rows say so. Rewriting them is the next content change, not this edition.
+
 ## Chapter tables
 
 One section per manuscript file, in `Book.txt` order.
-

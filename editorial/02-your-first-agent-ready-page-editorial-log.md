@@ -22,3 +22,15 @@
 - Figures replaced with the readings taken on 23 December 2026. Validation row 41 records the claim, the sources and the date.
 - Prose adjusted only where a number moved enough to change how the sentence reads; where the direction of the argument changed, the sentence now says what the new reading shows rather than keeping the old number.
 - References to the offline web edition were left untouched, by the author's decision of 23 December 2026.
+
+## v3.0.2 source re-check (2026-12-26)
+
+- The trailing blank line the V3 update added to this file is removed. Whitespace only; no text changed.
+- Sources re-checked: 17 URLs fetched; one is a POST-only endpoint. Lighthouse still 13.9.1.
+- The WebMCP draft was republished on 24 December 2026 and its API is renamed (`window.toolManager`, `ToolManager`, `waitForToolsUntil`, `ToolSource`); `document.modelContext`, `getTools()` and the declarative `toolname` attributes are no longer in it. The chapter text was left as it was in that pass; the revision that followed is recorded below.
+
+## v3.0.2 WebMCP revision (2026-12-26)
+
+- The author approved updating WebMCP before 3.0.2 ships and asked for the changes on Chrome's WebMCP API updates page to be implemented.
+- Both Lighthouse commands and the DevTools instruction now pass `--enable-features=WebMCP`, which current Chromium builds accept, with `WebMCPTesting` kept as the name older builds use so a reader on Chrome 156 is not stuck.
+- The tool code needed no change: `getTools()` and `executeTool(object, { signal })` are what Chrome 155 and later ship, and Chapter 9 describes the draft's `window.toolManager` rename.

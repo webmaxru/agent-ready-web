@@ -475,4 +475,3 @@ The third check belongs in this chapter more than anywhere else in the book. The
 [^ch04-47]: "web-bot-auth", Cloudflare on GitHub, https://github.com/cloudflare/web-bot-auth (retrieved November 2026).
 [^ch04-48]: Google agent key directory, https://agent.bot.goog/.well-known/http-message-signatures-directory, fetched on 2 November 2026 (retrieved November 2026).
 [^ch04-49]: R. Polli et al., "RateLimit header fields for HTTP", draft-ietf-httpapi-ratelimit-headers-11, May 2026, https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/ (retrieved November 2026).
-

@@ -579,4 +579,3 @@ Bottomline: everything in this chapter is accessibility work. If your team alrea
 [^ch03-19]: Lighthouse 13.6.0 source, `core/audits/agentic/agent-accessibility-tree.js`, the `TARGET_RULES` list, https://github.com/GoogleChrome/lighthouse/blob/main/core/audits/agentic/agent-accessibility-tree.js (retrieved 2 November 2026).
 [^ch03-20]: Chrome for Developers, "Agentic Browsing scoring", https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring (retrieved 2 November 2026).
 [^ch03-21]: Deque, "axe-core API documentation", section on result types, https://github.com/dequelabs/axe-core/blob/develop/doc/API.md (retrieved 2 November 2026).
-

@@ -52,4 +52,3 @@ Oslo, November 2026
 [^pre-3]: Cloudflare Radar, "AI Insights", https://radar.cloudflare.com/ai-insights, and OpenAI, "Overview of OpenAI Crawlers", https://platform.openai.com/docs/bots (both retrieved November 2026).
 [^pre-4]: Cloudflare blog, "Introducing the Agent Readiness score. Check to see if your site is agent-ready", 17 April 2026, https://blog.cloudflare.com/agent-readiness/, and Lighthouse release notes for v13.2.0 (1 May 2026), https://github.com/GoogleChrome/lighthouse/releases (both retrieved November 2026).
 [^pre-5]: Scans made for this book on 2 November 2026 (see Chapter 1), and Cloudflare blog, "Introducing Markdown for Agents", 12 February 2026, https://blog.cloudflare.com/markdown-for-agents/ (retrieved November 2026).
-

@@ -422,4 +422,3 @@ And the third check, because structured data and Markdown exist for an agent to 
 [^ch05-34]: M. Nottingham, "RFC 8288: Web Linking," October 2017, https://www.rfc-editor.org/rfc/rfc8288.html (retrieved November 2026).
 [^ch05-35]: "Link Relations," IANA, https://www.iana.org/assignments/link-relations/link-relations.xhtml (checked 2 November 2026, retrieved November 2026).
 [^ch05-36]: "isitagentready.com full reference," Cloudflare, https://isitagentready.com/llms-full.txt (retrieved November 2026).
-
